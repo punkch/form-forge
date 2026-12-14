@@ -45,18 +45,24 @@ export const extractOdkTokens = (source) => {
   return tokens
 }
 
-/** Extracts the ODK primary color scale (50..950) around the #3e9fcc anchor. */
+/**
+ * Extracts the ODK primary scale (50..950) from the bundled `odkThemePreset`
+ * (`semantic.primary`). Since web-forms 1.2.0 the values are `var(--odk-blue-N)`
+ * references; earlier releases used hex literals. Returns null when the
+ * preset cannot be found (extraction broken).
+ */
 export const extractPrimaryScale = (source) => {
-  const anchor = source.indexOf('#3e9fcc')
+  const anchor = source.indexOf('odkThemePreset')
   if (anchor === -1) return null
-  const window = source.slice(Math.max(0, anchor - 800), anchor + 800)
+  const block = /primary\s*:\s*\{([^}]*)\}/.exec(source.slice(anchor, anchor + 2000))
+  if (block === null) return null
   const scale = {}
-  const re = /(\d{2,3}):\s*"(#[0-9a-fA-F]{6})"/g
+  const re = /(\d{2,3})\s*:\s*"([^"]+)"/g
   let match
-  while ((match = re.exec(window)) !== null) {
-    scale[match[1]] = match[2].toLowerCase()
+  while ((match = re.exec(block[1])) !== null) {
+    scale[match[1]] = match[2].trim()
   }
-  return scale
+  return Object.keys(scale).length === 0 ? null : scale
 }
 
 /**

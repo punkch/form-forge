@@ -52,6 +52,8 @@
    * re-resolves against whichever compound block is active. */
   --odk-primary-text-color: var(--p-primary-color);
   --odk-primary-border-color: var(--p-primary-color);
+  --odk-primary-background-color: var(--p-primary-color);
+  --odk-primary-hover-background-color: var(--p-primary-color);
   /* Decoration reduction: hover/focus "light tint" fills disappear rather
    * than resolve to an un-clamped mid-scale colour (which risked painting
    * --odk-primary-text-color invisibly on its own background — see
@@ -96,6 +98,8 @@
 :root[data-ff-contrast='high'][data-ff-accent] {
   --odk-primary-text-color: var(--p-primary-color);
   --odk-primary-border-color: var(--p-primary-color);
+  --odk-primary-background-color: var(--p-primary-color);
+  --odk-primary-hover-background-color: var(--p-primary-color);
 }
 
 /* --- Dark-scheme high contrast (compound; wins over both the plain dark and

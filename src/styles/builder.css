@@ -46,7 +46,7 @@
   --builder-cat-location-tint: var(--p-green-50, #f0fdf4);
   --builder-cat-display: var(--p-slate-500, #64748b);
   --builder-cat-display-tint: var(--p-slate-50, #f8fafc);
-  --builder-cat-structure: var(--p-primary-500, #3e9fcc);
+  --builder-cat-structure: var(--p-primary-500, #0a80a3);
   --builder-cat-structure-tint: var(--p-primary-50, #e9f8ff);
   --builder-cat-meta: var(--p-gray-500, #6b7280);
   --builder-cat-meta-tint: var(--p-gray-50, #f9fafb);
@@ -78,8 +78,8 @@
      Translucent primary mix, not the raw --p-primary-50 light-scale token —
      the dark theme never remaps that scale, so an opaque light tint would
      flash near-white on dark surfaces. */
-  --builder-flash-tint: color-mix(in srgb, var(--p-primary-500, #3e9fcc) 16%, transparent);
-  --builder-flash-ring: color-mix(in srgb, var(--p-primary-500, #3e9fcc) 40%, transparent);
+  --builder-flash-tint: color-mix(in srgb, var(--p-primary-500, #0a80a3) 16%, transparent);
+  --builder-flash-ring: color-mix(in srgb, var(--p-primary-500, #0a80a3) 40%, transparent);
 }
 
 /*
@@ -123,6 +123,28 @@
   --p-togglebutton-color: var(--p-surface-600);
 }
 
+/*
+ * Accent-following primary aliases. Since @getodk/web-forms 1.2.0 the bundle
+ * (and the byte-identical odk-tokens.css) points the `--odk-primary-*` aliases
+ * at the fixed `--odk-blue-*` tokens, so they would stay ODK blue for every
+ * accent — in the builder chrome and in the preview. The accent CSS only
+ * re-points `--p-primary-*`, so route the aliases through that scale here at
+ * (0,2,0), above both `:root {}` injections. The steps are chosen so the blue
+ * accent resolves to exactly the bundle values (the preset maps primary N to
+ * blue N+1: 500 → blue-600, 600 → blue-700, 100 → blue-200, 50 → blue-100).
+ * builder-dark.css (text/border at 400, tinted fills), the generated AA clamps
+ * (0,3,0) and builder-contrast.css override these later in the cascade.
+ * `data-ff-accent` is always stamped by applyTheme (src/theme/index.ts).
+ */
+:root[data-ff-accent] {
+  --odk-primary-text-color: var(--p-primary-500);
+  --odk-primary-border-color: var(--p-primary-500);
+  --odk-primary-background-color: var(--p-primary-500);
+  --odk-primary-hover-background-color: var(--p-primary-600);
+  --odk-primary-light-background-color: var(--p-primary-100);
+  --odk-primary-lighter-background-color: var(--p-primary-50);
+}
+
 html {
   font-size: 16px;
 }
@@ -156,7 +178,7 @@ body.is-panel-resizing {
  * audit; see src/styles/builder-contrast.css for the thicker, fixed-colour
  * variant under this app's own High contrast setting). */
 :focus-visible {
-  outline: 1px solid var(--p-primary-500, #3e9fcc);
+  outline: 1px solid var(--p-primary-500, #0a80a3);
   outline-offset: 1px;
 }
 

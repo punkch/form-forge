@@ -36,7 +36,7 @@ export interface AccentDef {
  * Order here is the swatch order in Settings.
  */
 export const ACCENTS: readonly AccentDef[] = [
-  { id: 'blue', hex500: '#3e9fcc' },
+  { id: 'blue', hex500: '#0a80a3' },
   { id: 'purple', hex500: '#6366f1' },
   { id: 'green', hex500: '#0f7c39' },
   { id: 'teal', hex500: '#0d9488' },

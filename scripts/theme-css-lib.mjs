@@ -25,7 +25,7 @@
  */
 import { Theme, palette } from '@primeuix/themes'
 
-import { odkPreset } from '../src/styles/odk-preset.ts'
+import { ODK_PRIMARY_HEX, odkPreset } from '../src/styles/odk-preset.ts'
 import { HIGH_CONTRAST_SURFACES, NORMAL_AA_SURFACES } from '../src/theme/constants.ts'
 
 /** The dark-mode selector the generated rules are keyed on. */
@@ -121,7 +121,7 @@ export const ACCENT_GEN = [
 
 /** Effective primary-500 each accent renders (for cross-checking the swatch). */
 export const accentPrimary500 = () => {
-  const out = { blue: '#3e9fcc' }
+  const out = { blue: ODK_PRIMARY_HEX[500] }
   for (const a of ACCENT_GEN) {
     const scale = palette(a.anchor)
     out[a.id] = scale[500]
@@ -182,7 +182,9 @@ const AAA_FLOOR = 7
 const AA_FLOOR = 4.5
 
 /**
- * All six accents' anchor hexes, for the contrast generator only.
+ * All six accents' 50–950 scales, for the contrast generators only. Blue is
+ * the real ODK scale (the bundled preset's `var(--odk-blue-*)` steps, resolved
+ * to hex), not a `palette()` guess from one anchor.
  * generateAccentsCss()/ACCENT_GEN deliberately cover only the five non-default
  * accents (blue emits no NORMAL-mode override, since it IS the base ODK
  * scale) — that five-entry list and its blue-skip behaviour are a pinned
@@ -191,8 +193,8 @@ const AA_FLOOR = 4.5
  * so it needs a clamp block here too — hence this separate, six-entry list.
  */
 const ALL_ACCENT_ANCHORS = [
-  { id: 'blue', anchor: '#3e9fcc' },
-  ...ACCENT_GEN.map(({ id, anchor }) => ({ id, anchor })),
+  { id: 'blue', scale: ODK_PRIMARY_HEX },
+  ...ACCENT_GEN.map(({ id, anchor }) => ({ id, scale: palette(anchor) })),
 ]
 
 /**
@@ -258,8 +260,7 @@ export const generateAccentContrastCss = () => {
   ]
   const parts = []
   for (const { selector, bg } of schemes) {
-    for (const { id, anchor } of ALL_ACCENT_ANCHORS) {
-      const scale = palette(anchor)
+    for (const { id, scale } of ALL_ACCENT_ANCHORS) {
       const step = pickClampStep(scale, bg)
       const color = scale[step]
       const contrastText = pickContrastText(color)
@@ -287,8 +288,8 @@ export const accentContrastSteps = () => {
   const out = {}
   for (const [scheme, bg] of Object.entries(bgs)) {
     out[scheme] = {}
-    for (const { id, anchor } of ALL_ACCENT_ANCHORS) {
-      out[scheme][id] = pickClampStep(palette(anchor), bg)
+    for (const { id, scale } of ALL_ACCENT_ANCHORS) {
+      out[scheme][id] = pickClampStep(scale, bg)
     }
   }
   return out
@@ -328,9 +329,10 @@ const AA_SCHEMES = [
 /**
  * Per accent × scheme, clamp the applied PrimeVue primary tokens (mirroring
  * generateAccentContrastCss()'s shape) PLUS the `--odk-primary-text-color`/
- * `--odk-primary-border-color` aliases — which in NORMAL mode point straight
- * at the raw `--p-primary-500`/`-400` step (see odk-tokens.css/
- * builder-dark.css), not at `--p-primary-color`, so they need their own
+ * `--odk-primary-border-color`/`--odk-primary-background-color` (+ hover)
+ * aliases — which in NORMAL mode point straight at the raw
+ * `--p-primary-500`/`-400` step (see builder.css's `:root[data-ff-accent]`
+ * block / builder-dark.css), not at `--p-primary-color`, so they need their own
  * literal override here rather than the accent-agnostic var() redirect
  * builder-contrast.css uses for the high-contrast case.
  *
@@ -343,8 +345,7 @@ export const generateAccentAaCss = () => {
   const midIndex = SCALE_STEPS.indexOf(500)
   const parts = []
   for (const { selector, bg, appliedStep } of AA_SCHEMES) {
-    for (const { id, anchor } of ALL_ACCENT_ANCHORS) {
-      const scale = palette(anchor)
+    for (const { id, scale } of ALL_ACCENT_ANCHORS) {
       const applied = scale[appliedStep]
       if (contrastRatio(applied, bg) >= AA_FLOOR) continue // already AA-safe, no block
 
@@ -369,7 +370,9 @@ export const generateAccentAaCss = () => {
         `--p-highlight-background:${color};` +
         `--p-highlight-color:${contrastText};` +
         `--odk-primary-text-color:${color};` +
-        `--odk-primary-border-color:${color};`
+        `--odk-primary-border-color:${color};` +
+        `--odk-primary-background-color:${color};` +
+        `--odk-primary-hover-background-color:${hover};`
       parts.push(`${selector(id)}{${decls}}`)
     }
   }

@@ -12,7 +12,7 @@ import {
   parseTokensCss,
   readBundleSources,
 } from '../../scripts/webforms-bundle-lib.mjs'
-import { ODK_PRIMARY_SCALE } from '../../src/styles/odk-preset'
+import { ODK_BLUE, ODK_PRIMARY_SCALE } from '../../src/styles/odk-preset'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const bundleSource: string = readBundleSources()
@@ -36,6 +36,13 @@ describe('theme parity with @getodk/web-forms', () => {
     const bundleScale = extractPrimaryScale(bundleSource)
     expect(bundleScale).not.toBeNull()
     expect(bundleScale).toMatchObject({ ...ODK_PRIMARY_SCALE })
+  })
+
+  it('ODK_BLUE (hex copy for build-time contrast math) matches the bundle\'s --odk-blue-* tokens', () => {
+    const bundleTokens: Map<string, string> = extractOdkTokens(bundleSource)
+    for (const [step, hex] of Object.entries(ODK_BLUE)) {
+      expect(bundleTokens.get(`--odk-blue-${step}`)?.toLowerCase(), `blue-${step}`).toBe(hex)
+    }
   })
 
   it('our primevue pins match what web-forms was built against', () => {

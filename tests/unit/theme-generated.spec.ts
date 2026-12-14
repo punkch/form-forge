@@ -17,10 +17,16 @@ import {
   extractDarkModeSelector,
   readBundleSources,
 } from '../../scripts/webforms-bundle-lib.mjs'
-import { ACCENT_IDS, ACCENTS, HIGH_CONTRAST_SURFACES, NORMAL_AA_SURFACES } from '../../src/theme/constants'
+import { ODK_PRIMARY_HEX } from '../../src/styles/odk-preset'
+import { ACCENT_IDS, ACCENTS, HIGH_CONTRAST_SURFACES, NORMAL_AA_SURFACES, type AccentDef } from '../../src/theme/constants'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const read = (rel: string): string => readFileSync(join(root, rel), 'utf8')
+/** The 50–950 scale an accent renders: blue is the real ODK scale (the
+ *  preset's `var(--odk-blue-*)` steps, resolved), the others come from
+ *  palette() of their anchor — mirrors theme-css-lib's ALL_ACCENT_ANCHORS. */
+const scaleOf = (accent: AccentDef): Record<number, string> =>
+  accent.id === 'blue' ? ODK_PRIMARY_HEX : palette(accent.hex500) as Record<number, string>
 
 describe('generated theme CSS drift guards', () => {
   it('theme-dark.css is byte-identical to generateThemeDarkCss()', () => {
@@ -151,7 +157,7 @@ describe('generateAccentAaCss() self-consistency', () => {
     for (const scheme of ['light', 'dark'] as const) {
       const { bg, appliedStep } = SCHEME_CONFIG[scheme]
       for (const accent of ACCENTS) {
-        const scale = palette(accent.hex500) as Record<number, string>
+        const scale = scaleOf(accent)
         const block = findBlock(scheme, accent.id)
         const resolved = block ? block.decls['--p-primary-color'] : scale[appliedStep]
         expect(resolved, `${scheme}/${accent.id}`).toMatch(/^#[0-9a-f]{6}$/)
@@ -186,17 +192,19 @@ describe('generateAccentAaCss() self-consistency', () => {
       const id = selector.match(/data-ff-accent="([a-z]+)"/)?.[1]
       const accent = ACCENTS.find((a) => a.id === id)
       expect(accent, selector).toBeTruthy()
-      const scale = palette(accent!.hex500) as Record<number, string>
+      const scale = scaleOf(accent!)
       const members = new Set([decls['--p-primary-color'], ...SCALE_STEPS.map((s) => scale[s])])
       expect(members.has(decls['--p-primary-hover-color']), `${selector} hover`).toBe(true)
       expect(members.has(decls['--p-primary-active-color']), `${selector} active`).toBe(true)
     }
   })
 
-  it('the --odk-primary-text-color/--odk-primary-border-color aliases mirror the clamped primary colour', () => {
+  it('the --odk-primary-text/border/background aliases mirror the clamped primary colour', () => {
     for (const { selector, decls } of blocks) {
       expect(decls['--odk-primary-text-color'], selector).toBe(decls['--p-primary-color'])
       expect(decls['--odk-primary-border-color'], selector).toBe(decls['--p-primary-color'])
+      expect(decls['--odk-primary-background-color'], selector).toBe(decls['--p-primary-color'])
+      expect(decls['--odk-primary-hover-background-color'], selector).toBe(decls['--p-primary-hover-color'])
     }
   })
 })
