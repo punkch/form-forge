@@ -9,7 +9,7 @@
         "searchPlaceholder": "Buscar un tipo de pregunta",
         "noMatches": "Ningún tipo de pregunta coincide con su búsqueda.",
         "back": "Todos los tipos de pregunta",
-        "attribution": "Adaptado de la documentación de ODK.",
+        "attribution": "Adaptado, con cambios, de la documentación de ODK © Get ODK Inc.",
         "attributionLink": "docs.getodk.org",
         "attributionLicense": "CC BY 4.0"
       },
@@ -40,20 +40,20 @@
     },
     "types": {
       "text": {
-        "whatItDoes": "Solicita texto libre. De forma predeterminada, los encuestados escriben una respuesta con el teclado en pantalla en un campo de una sola línea. Las apariencias permiten cambiar a un teclado numérico, un área de texto multilínea, un campo enmascarado (estilo contraseña) o un botón que abre el valor como una URL.",
-        "xlsformNotes": "Token de tipo: text. Los valores se guardan exactamente como se escriben. Configure la columna appearance para cambiar el estilo de entrada, y use la columna constraint para restringir lo que se acepta."
+        "whatItDoes": "Pide un texto libre. De forma predeterminada, los encuestados escriben una respuesta de una sola línea con el teclado en pantalla. Las apariencias cambian esto a un teclado numérico, un área de texto de 4 líneas (multiline), una entrada enmascarada (tipo contraseña) o un botón que abre el valor como una URL.",
+        "xlsformNotes": "Token de tipo: text. Los valores se guardan exactamente como se escriben. Use la columna appearance para cambiar el estilo de entrada y la columna constraint para restringir lo que se acepta. Para un área de texto más alta, XLSForm tiene el parámetro rows (por ejemplo: rows=15). Form Forge guarda rows en el archivo XLSForm, pero todavía no lo escribe en el XForm. Web Forms no admite las apariencias url, printer y ex:."
       },
       "integer": {
         "whatItDoes": "Solicita un número entero mediante un teclado numérico. En ODK Collect los valores se limitan a nueve dígitos. La apariencia counter convierte el campo en botones de incremento táctil.",
-        "xlsformNotes": "Token de tipo: integer. Se almacena como número entero — el teclado rechaza los decimales. Use la columna constraint para comprobaciones de rango, por ejemplo: . >= 0 and . <= 120."
+        "xlsformNotes": "Token de tipo: integer. Se almacena como número entero — el teclado rechaza los decimales. Use la columna constraint para comprobaciones de rango, por ejemplo: . >= 0 and . <= 120. Web Forms no admite las apariencias counter y ex:."
       },
       "decimal": {
         "whatItDoes": "Solicita un número decimal en un teclado numérico que admite coma decimal — útil para mediciones como el peso o la estatura. La apariencia bearing capta en su lugar un rumbo (dirección de la brújula) del sensor del dispositivo.",
-        "xlsformNotes": "Token de tipo: decimal. Se almacena como número de punto flotante (15 dígitos de precisión en Collect). Las restricciones comparan numéricamente, por ejemplo: . > 0."
+        "xlsformNotes": "Token de tipo: decimal. Se guarda como un número decimal. Collect acepta como máximo 15 caracteres (14 dígitos y el separador decimal). Las restricciones comparan numéricamente, por ejemplo: . > 0. Web Forms no admite las apariencias bearing y ex:."
       },
       "range": {
         "whatItDoes": "Permite a los encuestados elegir un número dentro de un rango acotado, mostrado de forma predeterminada como control deslizante. Las apariencias permiten cambiar a un control deslizante vertical, un selector de valores o una calificación por estrellas. Los límites y el incremento provienen de los parámetros de la pregunta.",
-        "xlsformNotes": "Token de tipo: range. Defina start, end y step en la columna parameters (por ejemplo: start=1 end=10 step=1). Los parámetros de número entero almacenan un entero; cualquier parámetro decimal almacena un decimal."
+        "xlsformNotes": "Token de tipo: range. Defina start, end y step en la columna parameters (por ejemplo: start=1 end=10 step=1). Si no los define, valen 1, 10 y 1. Los parámetros enteros guardan un entero; cualquier parámetro decimal guarda un decimal. XLSForm también tiene tick_interval (la distancia entre las marcas), placeholder (dónde se muestra la línea antes de una respuesta; no guarda ningún valor) y tick_labelset (una lista de opciones cuyos nombres son valores de las marcas). Form Forge guarda estos tres en el archivo XLSForm, pero todavía no los escribe en el XForm."
       },
       "note": {
         "whatItDoes": "Muestra texto de solo lectura al encuestado — instrucciones, introducciones de sección o advertencias — sin recoger una respuesta. Las notas pueden mostrar en su etiqueta valores de respuestas anteriores.",
@@ -65,23 +65,23 @@
       },
       "acknowledge": {
         "whatItDoes": "Muestra una declaración junto con un único control de confirmación. Los encuestados tocan para confirmar que han leído o hecho algo, y la confirmación queda registrada.",
-        "xlsformNotes": "Token de tipo: acknowledge (un elemento trigger en el XForm). Almacena la cadena OK una vez confirmado; de lo contrario, queda vacío. Útil para confirmaciones de consentimiento y listas de verificación."
+        "xlsformNotes": "Token de tipo: acknowledge, o trigger para la misma pregunta (un elemento trigger en el XForm). Guarda la cadena OK una vez confirmado; de lo contrario, queda vacío. Útil para confirmaciones de consentimiento y listas de verificación."
       },
       "select_one": {
         "whatItDoes": "Pide a los encuestados elegir exactamente una opción de una lista, mostrada de forma predeterminada como botones de opción. Las apariencias permiten mostrar una lista desplegable, una lista con búsqueda, columnas, una escala Likert, un mapa de imagen, o elegir sobre un mapa.",
-        "xlsformNotes": "Token de tipo: select_one seguido del nombre de la lista de opciones (por ejemplo: select_one yes_no). Las opciones se definen en la hoja choices, con las columnas name y label; use choice_filter para selecciones en cascada y la columna parameters para randomize y seed."
+        "xlsformNotes": "Token de tipo: select_one seguido del nombre de la lista de opciones (por ejemplo: select_one yes_no). Las opciones se definen en la hoja choices, con las columnas name y label; use choice_filter para selecciones en cascada y la columna parameters para randomize y seed. Web Forms no admite la apariencia image-map."
       },
       "select_multiple": {
-        "whatItDoes": "Pide a los encuestados marcar cualquier número de opciones de una lista de casillas de verificación. Se aplican las mismas apariencias de diseño que en select one — lista desplegable, search, columns, no-buttons.",
-        "xlsformNotes": "Token de tipo: select_multiple seguido del nombre de la lista. La respuesta es una lista de nombres de opciones separados por espacios, así que los nombres de las opciones no deben contener espacios. Use selected(., 'name') para comprobar la pertenencia en la lógica."
+        "whatItDoes": "Pide a los encuestados que marquen cualquier cantidad de opciones de una lista de casillas. La respuesta mantiene el orden en que se marcaron las opciones. Se aplican la mayoría de las apariencias de select one, como la lista desplegable, search, columns y no-buttons. La apariencia quick no se aplica.",
+        "xlsformNotes": "Token de tipo: select_multiple seguido del nombre de la lista. La respuesta es una lista de nombres de opciones separados por espacios, así que los nombres de las opciones no deben contener espacios. Use selected(., 'name') para comprobar la pertenencia en la lógica. Web Forms no admite la apariencia image-map."
       },
       "select_one_from_file": {
-        "whatItDoes": "Como select one, pero las opciones provienen de un archivo CSV, XML o GeoJSON adjunto en lugar de la hoja choices. Ideal para listas largas o actualizadas con frecuencia, como establecimientos o áreas administrativas.",
-        "xlsformNotes": "Token de tipo: select_one_from_file seguido del nombre del archivo (por ejemplo: select_one_from_file hospitals.csv). El archivo necesita por defecto las columnas name y label; anúlelas con los parámetros value y label."
+        "whatItDoes": "Como select one, pero las opciones provienen de un archivo CSV, XML o GeoJSON adjunto en lugar de la hoja choices. Ideal para listas largas o que se actualizan con frecuencia, como establecimientos o áreas administrativas. También se aplican las apariencias de select one, por ejemplo map para un archivo GeoJSON.",
+        "xlsformNotes": "Token de tipo: select_one_from_file seguido del nombre de archivo (por ejemplo: select_one_from_file hospitals.csv). De forma predeterminada, un archivo CSV o XML usa las columnas name y label, y un archivo GeoJSON usa id y title. Cámbielas con los parámetros value y label. Web Forms no admite la apariencia image-map."
       },
       "select_multiple_from_file": {
-        "whatItDoes": "Como select multiple, pero las opciones se leen de un archivo CSV, XML o GeoJSON adjunto. Los encuestados pueden marcar cualquier número de las filas del archivo.",
-        "xlsformNotes": "Token de tipo: select_multiple_from_file seguido del nombre del archivo. Los nombres de las filas seleccionadas se almacenan separados por espacios, así que los valores de la columna name del archivo no deben contener espacios."
+        "whatItDoes": "Como select multiple, pero las opciones se leen de un archivo CSV, XML o GeoJSON adjunto. Los encuestados pueden marcar cualquier cantidad de filas del archivo. También se aplican las apariencias de select multiple.",
+        "xlsformNotes": "Token de tipo: select_multiple_from_file seguido del nombre del archivo. Los nombres de las filas seleccionadas se almacenan separados por espacios, así que los valores de la columna name del archivo no deben contener espacios. Web Forms no admite la apariencia image-map."
       },
       "rank": {
         "whatItDoes": "Pide a los encuestados ordenar todas las opciones de una lista según su preferencia, moviendo los elementos hacia arriba y hacia abajo. Todos los elementos deben quedar ordenados; el orden resultante es la respuesta.",
@@ -96,55 +96,55 @@
         "xlsformNotes": "Se escribe como filas begin_repeat y end_repeat. Defina repeat_count para controlar el número de iteraciones a partir de los datos; use indexed-repeat() o position(..) para referenciar respuestas entre iteraciones."
       },
       "date": {
-        "whatItDoes": "Solicita una fecha del calendario con un selector de fecha. Las apariencias ofrecen entrada tipo rueda, precisión de mes y año o solo año, y varios calendarios no gregorianos como el etíope, copto, islámico, bikram sambat, birmano y persa.",
-        "xlsformNotes": "Token de tipo: date. Se almacena en formato AAAA-MM-DD. Compare fechas en la lógica con today() y date(); las apariencias de mes-año y año siguen almacenando una fecha completa."
+        "whatItDoes": "Pide una fecha del calendario con un selector de fecha. Las apariencias ofrecen entrada con ruedas (no-calendar), entrada de mes y año o solo del año, y calendarios no gregorianos: etíope, copto, islámico, bikram sambat, birmano, persa y budista. Un calendario no gregoriano sirve solo para la entrada: el valor se guarda como una fecha gregoriana.",
+        "xlsformNotes": "Token de tipo: date. Se almacena en formato AAAA-MM-DD. Compare fechas en la lógica con today() y date(); las apariencias de mes-año y año siguen almacenando una fecha completa. Web Forms no admite no-calendar ni los calendarios etíope, copto, islámico, bikram sambat, birmano y persa."
       },
       "time": {
         "whatItDoes": "Solicita una hora del día con un selector tipo reloj. El valor almacenado conserva el desfase horario del dispositivo en el momento de la captura.",
-        "xlsformNotes": "Token de tipo: time. Se almacena como HH:MM:SS con un desfase horario. Para un momento preciso ligado a una fecha concreta, prefiera una pregunta de fecha y hora."
+        "xlsformNotes": "Token de tipo: time. Se guarda como HH:MM:SS con un desfase de zona horaria. Por este desfase, una hora puede mostrarse con una hora de diferencia después de un cambio de horario de verano o en otra zona horaria. Para una hora habitual (por ejemplo: ¿a qué hora se levanta?), use una pregunta de selección o un entero. Para un momento concreto ligado a una fecha específica, prefiera una pregunta de fecha y hora."
       },
       "datetime": {
         "whatItDoes": "Solicita una fecha y una hora juntas en una sola pregunta, mediante un selector combinado. Úsela cuando el momento exacto importa, como el inicio de síntomas o una cita.",
-        "xlsformNotes": "Token de tipo: dateTime. Se almacena como una marca de tiempo ISO 8601 con desfase horario."
+        "xlsformNotes": "Token de tipo: dateTime. Se almacena como una marca de tiempo ISO 8601 con desfase horario. Web Forms no admite la apariencia no-calendar."
       },
       "geopoint": {
         "whatItDoes": "Registra una única ubicación GPS — latitud, longitud, altitud y precisión. De forma predeterminada captura la posición actual; las apariencias de mapa permiten al encuestado ver el punto o colocarlo manualmente.",
-        "xlsformNotes": "Token de tipo: geopoint. Se almacena como latitud, longitud, altitud y precisión separadas por espacios. Use los parámetros capture-accuracy y warning-accuracy para ajustar la calidad de la captura."
+        "xlsformNotes": "Token de tipo: geopoint. Se guarda como latitud, longitud, altitud y precisión separadas por espacios. Use los parámetros capture-accuracy y warning-accuracy para ajustar la calidad de la captura, y allow-mock-accuracy para aceptar ubicaciones simuladas. Con la apariencia maps o placement-map, XLSForm también tiene el parámetro reference-geometry: muestra en el mapa, como guía, la geometría de un conjunto de datos o de un grupo repetible. Form Forge lo guarda en el archivo XLSForm, pero todavía no lo escribe en el XForm. Web Forms no admite hide-input ni reference-geometry."
       },
       "geotrace": {
         "whatItDoes": "Registra una línea ordenada de dos o más puntos GPS — dibujada en un mapa, capturada punto por punto, o registrada automáticamente en movimiento. Se usa para senderos, caminos y límites que no se cierran.",
-        "xlsformNotes": "Token de tipo: geotrace. Se almacena como una lista de geopoints separados por punto y coma."
+        "xlsformNotes": "Token de tipo: geotrace. Se guarda como una lista de geopuntos separados por punto y coma. XLSForm también tiene dos parámetros: incremental=true muestra el mensaje de restricción de inmediato cuando un punto no cumple la restricción, y reference-geometry muestra en el mapa, como guía, la geometría de un conjunto de datos o de un grupo repetible. Form Forge los guarda en el archivo XLSForm, pero todavía no los escribe en el XForm. Web Forms no admite estos parámetros ni la apariencia hide-input."
       },
       "geoshape": {
         "whatItDoes": "Registra un polígono cerrado de tres o más puntos GPS, capturado o dibujado en un mapa; el último punto se conecta de nuevo con el primero. Se usa para parcelas, edificios y límites de áreas.",
-        "xlsformNotes": "Token de tipo: geoshape. Se almacena como una lista de geopoints separados por punto y coma, cuyo primer y último punto son idénticos. area(.) calcula la superficie encerrada en metros cuadrados."
+        "xlsformNotes": "Token de tipo: geoshape. Se guarda como una lista de geopuntos separados por punto y coma, cuyo primer y último punto son idénticos. area(.) calcula el área encerrada en metros cuadrados. XLSForm también tiene dos parámetros: incremental=true muestra el mensaje de restricción de inmediato cuando un punto no cumple la restricción, y reference-geometry muestra en el mapa, como guía, la geometría de un conjunto de datos o de un grupo repetible. Form Forge los guarda en el archivo XLSForm, pero todavía no los escribe en el XForm. Web Forms no admite estos parámetros ni la apariencia hide-input."
       },
       "start-geopoint": {
         "whatItDoes": "Captura en silencio la ubicación del dispositivo una sola vez, en cuanto se abre el formulario. Los encuestados no ven nada en pantalla, y los encuestadores no pueden olvidar la lectura como sí puede ocurrir con una pregunta geopoint manual.",
-        "xlsformNotes": "Token de tipo: start-geopoint. Una pregunta de metadatos en segundo plano, sin etiqueta ni pantalla; una por formulario. El geopoint capturado se guarda con el envío."
+        "xlsformNotes": "Token de tipo: start-geopoint. Una pregunta de metadatos en segundo plano, sin etiqueta y sin pantalla. Puede agregar más de una; todas reciben el mismo valor. Collect guarda la lectura más precisa que obtiene en 20 segundos. El geopunto capturado se guarda con el envío."
       },
       "image": {
         "whatItDoes": "Captura una foto con la cámara o elige una de la galería. Las apariencias admiten la cámara frontal (selfie), dibujar, anotar una foto existente y capturar una firma. Las apariencias annotate, draw y signature parten de una foto de plantilla definida en el campo Valor predeterminado, que la persona encuestada marca después.",
-        "xlsformNotes": "Token de tipo: image. La foto se adjunta al envío y su nombre de archivo se almacena como respuesta. Use el parámetro max-pixels para reducir el tamaño de fotos grandes antes de subirlas. Para annotate/draw/signature, la columna default indica el adjunto de plantilla (pyxform lo guarda como jr://images/<archivo>)."
+        "xlsformNotes": "Token de tipo: image. La foto se adjunta al envío y su nombre de archivo se guarda como respuesta. Use el parámetro max-pixels para reducir las fotos grandes antes de enviarlas. Para annotate/draw/signature, la columna default indica el archivo adjunto de plantilla (pyxform lo guarda como jr://images/<archivo>). La apariencia selfie es el nombre antiguo de new-front. XLSForm también tiene el parámetro app (el nombre de paquete de una aplicación de cámara, desde Collect v2024.1.0); Form Forge lo guarda en el archivo XLSForm, pero todavía no lo escribe en el XForm. Web Forms no admite las apariencias new, new-front y ex:."
       },
       "audio": {
         "whatItDoes": "Graba un clip de audio con la grabadora del dispositivo o elige un archivo existente. La calidad de grabación se puede ajustar, o la captura delegarse a una aplicación de grabación externa.",
-        "xlsformNotes": "Token de tipo: audio. La grabación se adjunta al envío y su nombre de archivo se almacena como respuesta. Configure el parámetro quality en normal, low, voice-only o external."
+        "xlsformNotes": "Token de tipo: audio. La grabación se adjunta al envío y su nombre de archivo se almacena como respuesta. Configure el parámetro quality en normal, low, voice-only o external. Web Forms no admite el parámetro quality ni las apariencias new y ex:."
       },
       "background-audio": {
-        "whatItDoes": "Graba audio de forma continua en segundo plano durante toda la sesión de llenado del formulario — útil para revisar la calidad de las entrevistas. Collect muestra un indicador de grabación sin interrumpir al encuestado. Solo Collect.",
+        "whatItDoes": "Graba audio de forma continua en segundo plano durante toda la sesión de llenado del formulario — útil para revisar la calidad de las entrevistas. Collect muestra un indicador de grabación sin interrumpir al encuestado. Solo Collect: Enketo y Web Forms no lo admiten.",
         "xlsformNotes": "Token de tipo: background-audio. Agregue como máximo uno por formulario; la grabación se adjunta al finalizar el formulario. Configure el parámetro quality para equilibrar el tamaño del archivo y la fidelidad."
       },
       "video": {
         "whatItDoes": "Graba un video con la cámara o selecciona uno existente en el dispositivo. La apariencia new obliga a una nueva captura en lugar de una selección de la galería.",
-        "xlsformNotes": "Token de tipo: video. El archivo de video se adjunta al envío y su nombre de archivo se almacena como respuesta. Los archivos grandes pueden ralentizar notablemente la subida de los envíos."
+        "xlsformNotes": "Token de tipo: video. El archivo de video se adjunta al envío y su nombre de archivo se almacena como respuesta. Los archivos grandes pueden ralentizar notablemente la subida de los envíos. Web Forms no admite las apariencias new y ex:."
       },
       "file": {
         "whatItDoes": "Permite a los encuestados adjuntar un documento cualquiera — un PDF, una hoja de cálculo, o cualquier otro archivo que el dispositivo pueda proporcionar.",
-        "xlsformNotes": "Token de tipo: file. El archivo elegido se adjunta al envío y su nombre de archivo se almacena como respuesta."
+        "xlsformNotes": "Token de tipo: file. El archivo elegido se adjunta al envío y su nombre de archivo se almacena como respuesta. Web Forms no admite la apariencia ex:."
       },
       "barcode": {
-        "whatItDoes": "Escanea un código de barras o QR con la cámara y almacena el texto decodificado. La apariencia hidden-answer mantiene el valor escaneado fuera de la pantalla. Solo Collect.",
+        "whatItDoes": "Escanea un código de barras o un código QR con la cámara y guarda el texto decodificado. La apariencia hidden-answer oculta el valor escaneado en pantalla, y la apariencia front escanea con la cámara frontal (sin flash). Solo Collect: Enketo y Web Forms no lo admiten.",
         "xlsformNotes": "Token de tipo: barcode. Almacena la cadena decodificada. Procese el valor con una pregunta calculate posterior si necesita extraer partes de él."
       },
       "csv-external": {
@@ -165,23 +165,23 @@
       },
       "deviceid": {
         "whatItDoes": "Registra un identificador único del dispositivo que recopiló los datos. Metadato invisible, útil para rastrear envíos hasta teléfonos o kits de encuestador específicos.",
-        "xlsformNotes": "Token de tipo: deviceid. En Collect es un identificador por instalación — reinstalar la aplicación lo cambia. Enketo registra un identificador basado en el navegador."
+        "xlsformNotes": "Token de tipo: deviceid. En Collect es un identificador aleatorio de 16 caracteres con el prefijo collect::, creado para cada instalación de la aplicación. Es el mismo en todos los proyectos; solo una nueva instalación lo cambia. Enketo registra un identificador basado en el navegador."
       },
       "username": {
         "whatItDoes": "Registra el nombre de usuario configurado en los ajustes de la aplicación o la cuenta de servidor con la sesión iniciada. Metadato invisible para atribuir envíos a los encuestadores.",
         "xlsformNotes": "Token de tipo: username. Vacío si no hay un nombre de usuario configurado en el dispositivo o el servidor."
       },
       "phonenumber": {
-        "whatItDoes": "Registra el número de teléfono de la SIM del dispositivo cuando la plataforma lo expone. Metadato invisible. Solo Collect.",
-        "xlsformNotes": "Token de tipo: phonenumber. A menudo vacío — muchos dispositivos y operadores no exponen el número a las aplicaciones."
+        "whatItDoes": "Registra el número de teléfono definido en los ajustes de metadatos de formulario de Collect. Metadato invisible. Solo Collect.",
+        "xlsformNotes": "Token de tipo: phonenumber. Vacío si no hay un número de teléfono definido en los ajustes de Collect."
       },
       "email": {
         "whatItDoes": "Registra la dirección de correo electrónico configurada en los ajustes de usuario de Collect. Metadato invisible. Solo Collect.",
         "xlsformNotes": "Token de tipo: email. Vacío a menos que el encuestador haya completado el campo de correo electrónico en los ajustes de Collect."
       },
       "audit": {
-        "whatItDoes": "Registra en silencio cómo se llenó el formulario — pantallas visitadas, cambios de respuestas, marcas de tiempo y opcionalmente ubicaciones — en un CSV adjunto al envío. Muy útil para la revisión de calidad de los datos. Solo Collect.",
-        "xlsformNotes": "Token de tipo: audit. Una por formulario. La columna parameters activa el seguimiento de ubicación (location-priority e intervals) y el seguimiento de cambios de respuestas (track-changes, identify-user)."
+        "whatItDoes": "Registra en silencio cómo se llenó el formulario — pantallas visitadas, cambios de respuestas, marcas de tiempo y, opcionalmente, ubicaciones — en un CSV adjunto al envío. Muy útil para revisar la calidad de los datos. Solo Collect: Enketo y Web Forms no lo admiten.",
+        "xlsformNotes": "Token de tipo: audit. Como máximo uno por formulario. Para las ubicaciones, defina los tres parámetros location-priority, location-min-interval y location-max-age; location-max-age debe ser al menos igual a location-min-interval. track-changes=true registra la respuesta anterior y la nueva, e identify-user=true pide al encuestador su identidad antes de llenar o editar el formulario. track-changes-reasons toma el valor on-form-edit (no true): Collect pide entonces un motivo antes de guardar los cambios de un formulario guardado. La casilla de este panel escribe true; por eso, defina on-form-edit en el archivo XLSForm."
       },
       "simserial": {
         "whatItDoes": "Metadato heredado que registraba el número de serie de la tarjeta SIM del dispositivo. El Android moderno bloquea esta lectura, por lo que queda vacío; se conserva para que los formularios antiguos aún puedan importarse.",
@@ -202,7 +202,7 @@
         "xlsformColumn": "hint"
       },
       "guidanceHint": {
-        "whatItIs": "Orientación más extensa para encuestadores, mantenida fuera de la vista — Collect la muestra colapsada o solo cuando el ajuste de guía del dispositivo está activado. Úsela para detalles de capacitación que saturarían el hint. Traducible por idioma.",
+        "whatItIs": "Instrucciones más largas para los encuestadores, fuera de la vista. Collect las muestra según el ajuste de guías del dispositivo; desde Collect v2026.1.0 aparecen contraídas de forma predeterminada. Úselas para detalles de capacitación que recargarían la pista. Traducible por idioma.",
         "xlsformColumn": "guidance_hint"
       },
       "name": {
@@ -214,7 +214,7 @@
         "xlsformColumn": "appearance"
       },
       "defaultValue": {
-        "whatItIs": "La respuesta prellenada cuando la pregunta aparece por primera vez; los encuestados pueden cambiarla. El valor debe coincidir con el formato almacenado del tipo — para las selecciones, un nombre de opción.",
+        "whatItIs": "La respuesta prellenada cuando la pregunta aparece por primera vez; los encuestados pueden cambiarla. El valor debe coincidir con el formato guardado del tipo — para las selecciones, un nombre de opción. Las preguntas multimedia no aceptan valor predeterminado, excepto una imagen fija (por ejemplo, una plantilla para anotar).",
         "xlsformColumn": "default"
       },
       "required": {
@@ -230,7 +230,7 @@
         "xlsformColumn": "relevant"
       },
       "constraint": {
-        "whatItIs": "Validación que debe cumplir la respuesta introducida, escrita respecto a . (la respuesta actual). Los encuestados no pueden continuar hasta que se cumpla — combínela con un mensaje de restricción que explique el motivo.",
+        "whatItIs": "Validación que la respuesta ingresada debe cumplir, escrita con respecto a . (la respuesta actual). Los encuestados no pueden continuar hasta que se cumpla — combínela con un mensaje de restricción que explique el motivo. Una respuesta vacía no se verifica; haga la pregunta obligatoria para impedir respuestas vacías.",
         "xlsformColumn": "constraint"
       },
       "constraintMessage": {
@@ -242,7 +242,7 @@
         "xlsformColumn": "required_message"
       },
       "calculation": {
-        "whatItIs": "Una expresión evaluada mientras se llena el formulario; su resultado se convierte en el valor de la pregunta. En preguntas visibles, sobrescribe la respuesta cada vez que cambian los valores referenciados.",
+        "whatItIs": "Una expresión que se evalúa mientras se llena el formulario; su resultado se convierte en el valor de la pregunta. En una pregunta que los encuestados ven, el cálculo se ejecuta de nuevo al guardar el formulario y reemplaza su respuesta. Para calcular solo cuando cambia una respuesta, XLSForm tiene la columna trigger; Form Forge escribe en el XForm solo la primera pregunta de una lista trigger.",
         "xlsformColumn": "calculation"
       },
       "choiceFilter": {
@@ -258,7 +258,7 @@
         "xlsformColumn": "el nombre del archivo después del token de tipo"
       },
       "repeatCount": {
-        "whatItIs": "Fija cuántas veces se ejecuta el repeat — un número o una expresión que referencia una respuesta anterior, como el tamaño del hogar. Déjelo vacío para que los encuestados agreguen y quiten repeticiones por sí mismos.",
+        "whatItIs": "Fija cuántas veces se ejecuta la repetición — un número o una expresión que hace referencia a una respuesta anterior, como el tamaño del hogar. Si el número baja después, las repeticiones ya llenadas no se eliminan. Déjelo vacío para que los encuestados agreguen y quiten repeticiones por sí mismos.",
         "xlsformColumn": "repeat_count"
       },
       "saveTo": {
@@ -267,7 +267,7 @@
       },
       "labelMedia": {
         "whatItIs": "Adjunta una imagen, un clip de audio, un video o una «imagen grande» junto a esta etiqueta, traducible por idioma. Elegir o subir un archivo lo define para todos los idiomas declarados a la vez; edite el archivo de un idioma concreto desde la cuadrícula de traducciones.",
-        "xlsformColumn": "media::image / media::big-image / media::audio / media::video"
+        "xlsformColumn": "image / big-image / audio / video"
       },
       "defaultImage": {
         "whatItIs": "La foto de plantilla que se muestra antes de que la persona encuestada la anote, la dibuje o la firme. Obligatoria para las apariencias annotate, draw y signature; se ignora en los demás casos.",

@@ -55,7 +55,7 @@
         "3": "The Value and Label parameters become dropdowns listing the file's real columns — CSV headers, or a GeoJSON file's id, properties, and geometry. A misspelled column is reported in Problems.",
         "4": "Click \"View file\" to inspect the data as a table (first 500 rows) without leaving the editor. The same preview is available from the Attachments dialog in the editor tools menu.",
         "5": "Filter choices with a choice filter that matches a dataset column against an earlier answer; unknown column names are flagged as info-level problems.",
-        "6": "For lookup tables, use the \"External CSV\" question and read values with pulldata() in a calculation."
+        "6": "For lookups, use the \"External CSV\" question and read values with an instance() expression in a calculation (the datasets page of the ODK docs shows how). pulldata() also works."
       }
     },
     "entities": {

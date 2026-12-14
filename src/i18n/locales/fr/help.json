@@ -9,7 +9,7 @@
         "searchPlaceholder": "Rechercher un type de question",
         "noMatches": "Aucun type de question ne correspond à votre recherche.",
         "back": "Tous les types de question",
-        "attribution": "Adapté de la documentation ODK.",
+        "attribution": "Adapté, avec des modifications, de la documentation ODK © Get ODK Inc.",
         "attributionLink": "docs.getodk.org",
         "attributionLicense": "CC BY 4.0"
       },
@@ -40,20 +40,20 @@
     },
     "types": {
       "text": {
-        "whatItDoes": "Demande un texte libre. Par défaut, les répondants saisissent une réponse avec le clavier à l'écran dans un champ sur une seule ligne. Les apparences permettent de passer à un clavier numérique, une zone de texte multiligne, un champ masqué (façon mot de passe) ou un bouton qui ouvre la valeur comme une URL.",
-        "xlsformNotes": "Jeton de type : text. Les valeurs sont enregistrées exactement telles que saisies. Utilisez la colonne appearance pour changer le style de saisie, et la colonne constraint pour restreindre ce qui est accepté."
+        "whatItDoes": "Demande un texte libre. Par défaut, les répondants saisissent une réponse sur une seule ligne avec le clavier à l'écran. Les apparences permettent de passer à un clavier numérique, une zone de texte de 4 lignes (multiline), un champ masqué (façon mot de passe) ou un bouton qui ouvre la valeur comme une URL.",
+        "xlsformNotes": "Jeton de type : text. Les valeurs sont enregistrées exactement telles que saisies. Utilisez la colonne appearance pour changer le style de saisie, et la colonne constraint pour restreindre ce qui est accepté. Pour une zone de texte plus haute, XLSForm a le paramètre rows (par exemple : rows=15). Form Forge garde rows dans le fichier XLSForm, mais ne l'écrit pas encore dans le XForm. Web Forms ne prend pas en charge les apparences url, printer et ex:."
       },
       "integer": {
         "whatItDoes": "Demande un nombre entier au moyen d'un clavier numérique. Dans ODK Collect, les valeurs sont limitées à neuf chiffres. L'apparence counter transforme le champ en boutons d'incrémentation tactile.",
-        "xlsformNotes": "Jeton de type : integer. Stocké comme un nombre entier — le clavier refuse les décimales. Utilisez la colonne constraint pour des contrôles de plage, par exemple : . >= 0 and . <= 120."
+        "xlsformNotes": "Jeton de type : integer. Stocké comme un nombre entier — le clavier refuse les décimales. Utilisez la colonne constraint pour des contrôles de plage, par exemple : . >= 0 and . <= 120. Web Forms ne prend pas en charge les apparences counter et ex:."
       },
       "decimal": {
         "whatItDoes": "Demande un nombre décimal sur un clavier numérique qui autorise une virgule décimale — utile pour des mesures comme le poids ou la taille. L'apparence bearing capture à la place un relèvement (direction de la boussole) fourni par le capteur de l'appareil.",
-        "xlsformNotes": "Jeton de type : decimal. Stocké comme un nombre à virgule flottante (15 chiffres de précision dans Collect). Les contraintes effectuent une comparaison numérique, par exemple : . > 0."
+        "xlsformNotes": "Jeton de type : decimal. Stocké comme un nombre décimal. Collect accepte au plus 15 caractères (14 chiffres et le séparateur décimal). Les contraintes effectuent une comparaison numérique, par exemple : . > 0. Web Forms ne prend pas en charge les apparences bearing et ex:."
       },
       "range": {
         "whatItDoes": "Permet aux répondants de choisir un nombre dans une plage bornée, affichée par défaut sous forme de curseur. Les apparences permettent de passer à un curseur vertical, un sélecteur de valeur ou une notation par étoiles. Les bornes et le pas proviennent des paramètres de la question.",
-        "xlsformNotes": "Jeton de type : range. Définissez start, end et step dans la colonne parameters (par exemple : start=1 end=10 step=1). Un paramètre en nombre entier stocke un entier ; tout paramètre décimal stocke une valeur décimale."
+        "xlsformNotes": "Jeton de type : range. Définissez start, end et step dans la colonne parameters (par exemple : start=1 end=10 step=1). Sans valeur, ils valent 1, 10 et 1. Un paramètre en nombre entier stocke un entier ; tout paramètre décimal stocke une valeur décimale. XLSForm a aussi tick_interval (l'écart entre les graduations), placeholder (la position de la ligne avant une réponse ; aucune valeur n'est enregistrée) et tick_labelset (une liste de choix dont les noms sont des valeurs de graduation). Form Forge garde ces trois paramètres dans le fichier XLSForm, mais ne les écrit pas encore dans le XForm."
       },
       "note": {
         "whatItDoes": "Affiche un texte en lecture seule au répondant — instructions, présentation de section ou avertissements — sans recueillir de réponse. Les notes peuvent afficher dans leur libellé des valeurs saisies précédemment.",
@@ -65,23 +65,23 @@
       },
       "acknowledge": {
         "whatItDoes": "Affiche une déclaration accompagnée d'un unique contrôle de confirmation. Les répondants appuient pour confirmer qu'ils ont lu ou fait quelque chose, et la confirmation est enregistrée.",
-        "xlsformNotes": "Jeton de type : acknowledge (un élément trigger dans le XForm). Stocke la chaîne OK une fois confirmé, sinon reste vide. Utile pour les confirmations de consentement et les listes de contrôle."
+        "xlsformNotes": "Jeton de type : acknowledge, ou trigger pour la même question (un élément trigger dans le XForm). Stocke la chaîne OK une fois confirmé, sinon reste vide. Utile pour les confirmations de consentement et les listes de contrôle."
       },
       "select_one": {
         "whatItDoes": "Demande aux répondants de choisir exactement un choix dans une liste, affichée par défaut sous forme de boutons radio. Les apparences permettent d'afficher une liste déroulante, une liste avec recherche, des colonnes, une échelle de Likert, une carte-image, ou des choix sur une carte.",
-        "xlsformNotes": "Jeton de type : select_one suivi du nom de la liste de choix (par exemple : select_one yes_no). Les choix se trouvent dans la feuille choices, avec les colonnes name et label ; utilisez choice_filter pour les sélections en cascade et la colonne parameters pour randomize et seed."
+        "xlsformNotes": "Jeton de type : select_one suivi du nom de la liste de choix (par exemple : select_one yes_no). Les choix se trouvent dans la feuille choices, avec les colonnes name et label ; utilisez choice_filter pour les sélections en cascade et la colonne parameters pour randomize et seed. Web Forms ne prend pas en charge l'apparence image-map."
       },
       "select_multiple": {
-        "whatItDoes": "Demande aux répondants de cocher un nombre quelconque de choix dans une liste de cases à cocher. Les mêmes apparences de mise en page que pour select one s'appliquent — liste déroulante, search, columns, no-buttons.",
-        "xlsformNotes": "Jeton de type : select_multiple suivi du nom de la liste. La réponse est une liste de noms de choix séparés par des espaces ; les noms des choix ne doivent donc pas contenir d'espaces. Utilisez selected(., 'name') pour tester l'appartenance dans la logique."
+        "whatItDoes": "Demande aux répondants de cocher un nombre quelconque de choix dans une liste de cases à cocher. La réponse garde l'ordre dans lequel les choix ont été cochés. La plupart des apparences de select one s'appliquent, comme la liste déroulante, search, columns et no-buttons. L'apparence quick ne s'applique pas.",
+        "xlsformNotes": "Jeton de type : select_multiple suivi du nom de la liste. La réponse est une liste de noms de choix séparés par des espaces ; les noms des choix ne doivent donc pas contenir d'espaces. Utilisez selected(., 'name') pour tester l'appartenance dans la logique. Web Forms ne prend pas en charge l'apparence image-map."
       },
       "select_one_from_file": {
-        "whatItDoes": "Comme select one, mais les choix proviennent d'un fichier CSV, XML ou GeoJSON joint plutôt que de la feuille choices. Idéal pour des listes longues ou fréquemment mises à jour, comme les établissements ou les zones administratives.",
-        "xlsformNotes": "Jeton de type : select_one_from_file suivi du nom de fichier (par exemple : select_one_from_file hospitals.csv). Le fichier doit par défaut comporter les colonnes name et label ; remplacez-les avec les paramètres value et label."
+        "whatItDoes": "Comme select one, mais les choix proviennent d'un fichier CSV, XML ou GeoJSON joint plutôt que de la feuille choices. Idéal pour des listes longues ou fréquemment mises à jour, comme les établissements ou les zones administratives. Les apparences de select one s'appliquent aussi, par exemple map pour un fichier GeoJSON.",
+        "xlsformNotes": "Jeton de type : select_one_from_file suivi du nom de fichier (par exemple : select_one_from_file hospitals.csv). Par défaut, un fichier CSV ou XML utilise les colonnes name et label, et un fichier GeoJSON utilise id et title. Changez-les avec les paramètres value et label. Web Forms ne prend pas en charge l'apparence image-map."
       },
       "select_multiple_from_file": {
-        "whatItDoes": "Comme select multiple, mais les choix sont lus dans un fichier CSV, XML ou GeoJSON joint. Les répondants peuvent cocher un nombre quelconque des lignes du fichier.",
-        "xlsformNotes": "Jeton de type : select_multiple_from_file suivi du nom de fichier. Les noms des lignes sélectionnées sont stockés séparés par des espaces ; les valeurs de la colonne name du fichier ne doivent donc pas contenir d'espaces."
+        "whatItDoes": "Comme select multiple, mais les choix sont lus dans un fichier CSV, XML ou GeoJSON joint. Les répondants peuvent cocher un nombre quelconque des lignes du fichier. Les apparences de select multiple s'appliquent aussi.",
+        "xlsformNotes": "Jeton de type : select_multiple_from_file suivi du nom de fichier. Les noms des lignes sélectionnées sont stockés séparés par des espaces ; les valeurs de la colonne name du fichier ne doivent donc pas contenir d'espaces. Web Forms ne prend pas en charge l'apparence image-map."
       },
       "rank": {
         "whatItDoes": "Demande aux répondants de classer tous les choix d'une liste selon leur ordre de préférence en déplaçant les éléments vers le haut ou le bas. Chaque élément doit être classé ; l'ordre obtenu constitue la réponse.",
@@ -96,55 +96,55 @@
         "xlsformNotes": "Écrit sous forme de lignes begin_repeat et end_repeat. Définissez repeat_count pour contrôler le nombre d'itérations à partir des données ; utilisez indexed-repeat() ou position(..) pour référencer des réponses entre les itérations."
       },
       "date": {
-        "whatItDoes": "Demande une date du calendrier avec un sélecteur de date. Les apparences proposent une saisie par molette, une précision au mois-année ou à l'année seule, et plusieurs calendriers non grégoriens tels que l'éthiopien, le copte, l'islamique, le bikram sambat, le birman et le persan.",
-        "xlsformNotes": "Jeton de type : date. Stocké au format AAAA-MM-JJ. Comparez les dates dans la logique avec today() et date() ; les apparences mois-année et année seule stockent malgré tout une date complète."
+        "whatItDoes": "Demande une date du calendrier avec un sélecteur de date. Les apparences proposent une saisie par molette (no-calendar), une saisie du mois et de l'année ou de l'année seule, et des calendriers non grégoriens : éthiopien, copte, islamique, bikram sambat, birman, persan et bouddhiste. Un calendrier non grégorien sert seulement à la saisie : la valeur est stockée comme une date grégorienne.",
+        "xlsformNotes": "Jeton de type : date. Stocké au format AAAA-MM-JJ. Comparez les dates dans la logique avec today() et date() ; les apparences mois-année et année seule stockent malgré tout une date complète. Web Forms ne prend pas en charge no-calendar ni les calendriers éthiopien, copte, islamique, bikram sambat, birman et persan."
       },
       "time": {
         "whatItDoes": "Demande une heure de la journée avec un sélecteur de type horloge. La valeur stockée conserve le décalage horaire de l'appareil au moment de la saisie.",
-        "xlsformNotes": "Jeton de type : time. Stocké au format HH:MM:SS avec un décalage horaire. Pour un instant précis lié à une date donnée, préférez une question date et heure."
+        "xlsformNotes": "Jeton de type : time. Stocké au format HH:MM:SS avec un décalage horaire. À cause de ce décalage, une heure peut s'afficher avec une heure d'écart après un changement d'heure (heure d'été) ou dans un autre fuseau horaire. Pour une heure habituelle (par exemple : à quelle heure vous levez-vous ?), utilisez une question de sélection ou un entier. Pour un instant précis lié à une date donnée, préférez une question date et heure."
       },
       "datetime": {
         "whatItDoes": "Demande une date et une heure ensemble en une seule question, avec un sélecteur combiné. À utiliser lorsque le moment exact compte, comme l'apparition de symptômes ou un rendez-vous.",
-        "xlsformNotes": "Jeton de type : dateTime. Stocké comme un horodatage ISO 8601 avec décalage horaire."
+        "xlsformNotes": "Jeton de type : dateTime. Stocké comme un horodatage ISO 8601 avec décalage horaire. Web Forms ne prend pas en charge l'apparence no-calendar."
       },
       "geopoint": {
         "whatItDoes": "Enregistre une seule position GPS — latitude, longitude, altitude et précision. Par défaut, elle capture la position actuelle ; les apparences carte permettent au répondant de visualiser le point ou de le placer manuellement.",
-        "xlsformNotes": "Jeton de type : geopoint. Stocké sous forme de latitude, longitude, altitude et précision séparées par des espaces. Utilisez les paramètres capture-accuracy et warning-accuracy pour ajuster la qualité de capture."
+        "xlsformNotes": "Jeton de type : geopoint. Stocké sous forme de latitude, longitude, altitude et précision séparées par des espaces. Utilisez les paramètres capture-accuracy et warning-accuracy pour ajuster la qualité de capture, et allow-mock-accuracy pour accepter les positions fictives. Avec l'apparence maps ou placement-map, XLSForm a aussi le paramètre reference-geometry : il affiche sur la carte, comme repère, la géométrie d'un jeu de données ou d'un groupe répétitif. Form Forge le garde dans le fichier XLSForm, mais ne l'écrit pas encore dans le XForm. Web Forms ne prend pas en charge hide-input ni reference-geometry."
       },
       "geotrace": {
         "whatItDoes": "Enregistre une ligne ordonnée de deux points GPS ou plus — dessinée sur une carte, capturée point par point, ou enregistrée automatiquement en déplacement. Utilisé pour les chemins, routes et limites qui ne se referment pas.",
-        "xlsformNotes": "Jeton de type : geotrace. Stocké comme une liste de géopoints séparés par des points-virgules."
+        "xlsformNotes": "Jeton de type : geotrace. Stocké comme une liste de géopoints séparés par des points-virgules. XLSForm a aussi deux paramètres : incremental=true affiche le message de contrainte tout de suite quand un point ne respecte pas la contrainte, et reference-geometry affiche sur la carte, comme repère, la géométrie d'un jeu de données ou d'un groupe répétitif. Form Forge les garde dans le fichier XLSForm, mais ne les écrit pas encore dans le XForm. Web Forms ne prend pas en charge ces paramètres ni l'apparence hide-input."
       },
       "geoshape": {
         "whatItDoes": "Enregistre un polygone fermé de trois points GPS ou plus, capturé ou dessiné sur une carte ; le dernier point rejoint le premier. Utilisé pour les parcelles, bâtiments et limites de zones.",
-        "xlsformNotes": "Jeton de type : geoshape. Stocké comme une liste de géopoints séparés par des points-virgules, dont le premier et le dernier sont identiques. area(.) calcule la surface couverte en mètres carrés."
+        "xlsformNotes": "Jeton de type : geoshape. Stocké comme une liste de géopoints séparés par des points-virgules, dont le premier et le dernier sont identiques. area(.) calcule la surface couverte en mètres carrés. XLSForm a aussi deux paramètres : incremental=true affiche le message de contrainte tout de suite quand un point ne respecte pas la contrainte, et reference-geometry affiche sur la carte, comme repère, la géométrie d'un jeu de données ou d'un groupe répétitif. Form Forge les garde dans le fichier XLSForm, mais ne les écrit pas encore dans le XForm. Web Forms ne prend pas en charge ces paramètres ni l'apparence hide-input."
       },
       "start-geopoint": {
         "whatItDoes": "Capture silencieusement la position de l'appareil une seule fois, dès l'ouverture du formulaire. Les répondants ne voient rien à l'écran, et les enquêteurs ne peuvent pas oublier la mesure comme cela peut arriver avec une question geopoint manuelle.",
-        "xlsformNotes": "Jeton de type : start-geopoint. Une question de métadonnées en arrière-plan, sans libellé ni écran ; une seule par formulaire. Le géopoint capturé est enregistré avec la soumission."
+        "xlsformNotes": "Jeton de type : start-geopoint. Une question de métadonnées en arrière-plan, sans libellé ni écran. Vous pouvez en ajouter plusieurs ; toutes reçoivent la même valeur. Collect garde la mesure la plus précise obtenue en 20 secondes. Le géopoint capturé est enregistré avec la soumission."
       },
       "image": {
         "whatItDoes": "Capture une photo avec l'appareil photo ou en choisit une dans la galerie. Les apparences permettent d'utiliser la caméra frontale (selfie), de dessiner, d'annoter une photo existante, ou de capturer une signature. Les apparences annotate, draw et signature partent d'une photo modèle définie dans le champ Valeur par défaut, que la personne interrogée marque ensuite.",
-        "xlsformNotes": "Jeton de type : image. La photo est jointe à la soumission et son nom de fichier est stocké comme réponse. Utilisez le paramètre max-pixels pour réduire la taille des grandes photos avant l'envoi. Pour annotate/draw/signature, la colonne default désigne le fichier joint modèle (pyxform le stocke sous la forme jr://images/<fichier>)."
+        "xlsformNotes": "Jeton de type : image. La photo est jointe à la soumission et son nom de fichier est stocké comme réponse. Utilisez le paramètre max-pixels pour réduire la taille des grandes photos avant l'envoi. Pour annotate/draw/signature, la colonne default désigne le fichier joint modèle (pyxform le stocke sous la forme jr://images/<fichier>). L'apparence selfie est l'ancien nom de new-front. XLSForm a aussi le paramètre app (le nom de paquet d'une application photo, depuis Collect v2024.1.0) ; Form Forge le garde dans le fichier XLSForm, mais ne l'écrit pas encore dans le XForm. Web Forms ne prend pas en charge les apparences new, new-front et ex:."
       },
       "audio": {
         "whatItDoes": "Enregistre un extrait audio avec l'enregistreur de l'appareil ou en choisit un fichier existant. La qualité d'enregistrement peut être ajustée, ou la capture déléguée à une application d'enregistrement externe.",
-        "xlsformNotes": "Jeton de type : audio. L'enregistrement est joint à la soumission et son nom de fichier est stocké comme réponse. Définissez le paramètre quality sur normal, low, voice-only ou external."
+        "xlsformNotes": "Jeton de type : audio. L'enregistrement est joint à la soumission et son nom de fichier est stocké comme réponse. Définissez le paramètre quality sur normal, low, voice-only ou external. Web Forms ne prend pas en charge le paramètre quality ni les apparences new et ex:."
       },
       "background-audio": {
-        "whatItDoes": "Enregistre l'audio en continu en arrière-plan pendant toute la session de remplissage du formulaire — utile pour vérifier la qualité des entretiens. Collect affiche un indicateur d'enregistrement sans interrompre le répondant. Collect uniquement.",
+        "whatItDoes": "Enregistre l'audio en continu en arrière-plan pendant toute la session de remplissage du formulaire — utile pour vérifier la qualité des entretiens. Collect affiche un indicateur d'enregistrement sans interrompre le répondant. Collect uniquement : Enketo et Web Forms ne le prennent pas en charge.",
         "xlsformNotes": "Jeton de type : background-audio. N'en ajoutez pas plus d'un par formulaire ; l'enregistrement est joint à la finalisation du formulaire. Définissez le paramètre quality pour équilibrer la taille du fichier et la fidélité."
       },
       "video": {
         "whatItDoes": "Enregistre une vidéo avec l'appareil photo ou en sélectionne une existante sur l'appareil. L'apparence new force une nouvelle capture plutôt qu'une sélection dans la galerie.",
-        "xlsformNotes": "Jeton de type : video. Le fichier vidéo est joint à la soumission et son nom de fichier est stocké comme réponse. Les fichiers volumineux peuvent ralentir sensiblement l'envoi des soumissions."
+        "xlsformNotes": "Jeton de type : video. Le fichier vidéo est joint à la soumission et son nom de fichier est stocké comme réponse. Les fichiers volumineux peuvent ralentir sensiblement l'envoi des soumissions. Web Forms ne prend pas en charge les apparences new et ex:."
       },
       "file": {
         "whatItDoes": "Permet aux répondants de joindre un document quelconque — un PDF, un tableur, ou tout autre fichier que l'appareil peut fournir.",
-        "xlsformNotes": "Jeton de type : file. Le fichier choisi est joint à la soumission et son nom de fichier est stocké comme réponse."
+        "xlsformNotes": "Jeton de type : file. Le fichier choisi est joint à la soumission et son nom de fichier est stocké comme réponse. Web Forms ne prend pas en charge l'apparence ex:."
       },
       "barcode": {
-        "whatItDoes": "Scanne un code-barres ou un QR code avec l'appareil photo et stocke le texte décodé. L'apparence hidden-answer masque la valeur scannée à l'écran. Collect uniquement.",
+        "whatItDoes": "Scanne un code-barres ou un QR code avec l'appareil photo et stocke le texte décodé. L'apparence hidden-answer masque la valeur scannée à l'écran, et l'apparence front scanne avec la caméra frontale (sans flash). Collect uniquement : Enketo et Web Forms ne le prennent pas en charge.",
         "xlsformNotes": "Jeton de type : barcode. Stocke la chaîne décodée. Retraitez la valeur avec une question calculate ultérieure si vous devez en extraire des parties."
       },
       "csv-external": {
@@ -165,23 +165,23 @@
       },
       "deviceid": {
         "whatItDoes": "Enregistre un identifiant unique de l'appareil qui a collecté les données. Métadonnée invisible, utile pour retracer les soumissions jusqu'à des téléphones ou des kits d'enquêteur spécifiques.",
-        "xlsformNotes": "Jeton de type : deviceid. Dans Collect, il s'agit d'un identifiant propre à l'installation — réinstaller l'application le change. Enketo enregistre un identifiant basé sur le navigateur."
+        "xlsformNotes": "Jeton de type : deviceid. Dans Collect, c'est un identifiant aléatoire de 16 caractères avec le préfixe collect::, créé pour chaque installation de l'application. Il est le même dans tous les projets ; seule une nouvelle installation le change. Enketo enregistre un identifiant basé sur le navigateur."
       },
       "username": {
         "whatItDoes": "Enregistre le nom d'utilisateur configuré dans les paramètres de l'application ou du compte serveur connecté. Métadonnée invisible pour attribuer les soumissions aux enquêteurs.",
         "xlsformNotes": "Jeton de type : username. Vide si aucun nom d'utilisateur n'est configuré sur l'appareil ou le serveur."
       },
       "phonenumber": {
-        "whatItDoes": "Enregistre le numéro de téléphone de la carte SIM de l'appareil lorsque la plateforme l'expose. Métadonnée invisible. Collect uniquement.",
-        "xlsformNotes": "Jeton de type : phonenumber. Souvent vide — de nombreux appareils et opérateurs n'exposent pas le numéro aux applications."
+        "whatItDoes": "Enregistre le numéro de téléphone défini dans les réglages de métadonnées de formulaire de Collect. Métadonnée invisible. Collect uniquement.",
+        "xlsformNotes": "Jeton de type : phonenumber. Vide si aucun numéro de téléphone n'est défini dans les réglages de Collect."
       },
       "email": {
         "whatItDoes": "Enregistre l'adresse e-mail configurée dans les paramètres utilisateur de Collect. Métadonnée invisible. Collect uniquement.",
         "xlsformNotes": "Jeton de type : email. Vide sauf si l'enquêteur a renseigné le champ e-mail dans les paramètres de Collect."
       },
       "audit": {
-        "whatItDoes": "Consigne silencieusement la manière dont le formulaire a été rempli — écrans visités, modifications de réponses, horodatages et éventuellement localisations — dans un CSV joint à la soumission. Très utile pour l'examen de la qualité des données. Collect uniquement.",
-        "xlsformNotes": "Jeton de type : audit. Une seule par formulaire. La colonne parameters active le suivi de localisation (location-priority et intervals) et le suivi des modifications de réponses (track-changes, identify-user)."
+        "whatItDoes": "Consigne silencieusement la manière dont le formulaire a été rempli — écrans visités, modifications de réponses, horodatages et éventuellement localisations — dans un CSV joint à la soumission. Très utile pour l'examen de la qualité des données. Collect uniquement : Enketo et Web Forms ne le prennent pas en charge.",
+        "xlsformNotes": "Jeton de type : audit. Au plus un par formulaire. Pour les localisations, définissez les trois paramètres location-priority, location-min-interval et location-max-age ; location-max-age doit être au moins égal à location-min-interval. track-changes=true consigne l'ancienne et la nouvelle réponse, et identify-user=true demande à l'enquêteur son identité avant qu'il remplisse ou modifie le formulaire. track-changes-reasons prend la valeur on-form-edit (pas true) : Collect demande alors une raison avant d'enregistrer les modifications d'un formulaire enregistré. La case à cocher de ce panneau écrit true ; définissez donc on-form-edit dans le fichier XLSForm."
       },
       "simserial": {
         "whatItDoes": "Métadonnée obsolète qui enregistrait le numéro de série de la carte SIM de l'appareil. Les versions récentes d'Android bloquent cette lecture, elle est donc vide ; conservée pour que les anciens formulaires puissent toujours être importés.",
@@ -202,7 +202,7 @@
         "xlsformColumn": "hint"
       },
       "guidanceHint": {
-        "whatItIs": "Instructions plus détaillées pour les enquêteurs, tenues à l'écart — Collect les affiche repliées ou seulement lorsque le réglage guidage de l'appareil est activé. Utilisez-les pour des détails de formation qui alourdiraient le hint. Traduisible par langue.",
+        "whatItIs": "Instructions plus détaillées pour les enquêteurs, tenues à l'écart. Collect les affiche selon le réglage des instructions de l'appareil ; depuis Collect v2026.1.0, elles sont repliées par défaut. Utilisez-les pour des détails de formation qui alourdiraient le hint. Traduisible par langue.",
         "xlsformColumn": "guidance_hint"
       },
       "name": {
@@ -214,7 +214,7 @@
         "xlsformColumn": "appearance"
       },
       "defaultValue": {
-        "whatItIs": "La réponse pré-remplie lorsque la question apparaît pour la première fois ; les répondants peuvent la modifier. La valeur doit correspondre au format stocké du type — pour les sélections, un nom de choix.",
+        "whatItIs": "La réponse pré-remplie lorsque la question apparaît pour la première fois ; les répondants peuvent la modifier. La valeur doit correspondre au format stocké du type — pour les sélections, un nom de choix. Les questions média n'acceptent pas de valeur par défaut, sauf une image fixe (par exemple, un modèle à annoter).",
         "xlsformColumn": "default"
       },
       "required": {
@@ -230,7 +230,7 @@
         "xlsformColumn": "relevant"
       },
       "constraint": {
-        "whatItIs": "Validation que la réponse saisie doit satisfaire, écrite par rapport à . (la réponse actuelle). Les répondants ne peuvent pas continuer tant qu'elle n'est pas satisfaite — associez-la à un message de contrainte qui explique pourquoi.",
+        "whatItIs": "Validation que la réponse saisie doit satisfaire, écrite par rapport à . (la réponse actuelle). Les répondants ne peuvent pas continuer tant qu'elle n'est pas satisfaite — associez-la à un message de contrainte qui explique pourquoi. Une réponse vide n'est pas vérifiée ; rendez la question obligatoire pour refuser les réponses vides.",
         "xlsformColumn": "constraint"
       },
       "constraintMessage": {
@@ -242,7 +242,7 @@
         "xlsformColumn": "required_message"
       },
       "calculation": {
-        "whatItIs": "Une expression évaluée pendant le remplissage du formulaire ; son résultat devient la valeur de la question. Sur les questions visibles, elle écrase la réponse chaque fois que les valeurs référencées changent.",
+        "whatItIs": "Une expression évaluée pendant le remplissage du formulaire ; son résultat devient la valeur de la question. Sur une question que les répondants voient, le calcul s'exécute de nouveau à l'enregistrement du formulaire et remplace leur réponse. Pour calculer seulement quand une réponse change, XLSForm a la colonne trigger ; Form Forge n'écrit dans le XForm que la première question d'une liste trigger.",
         "xlsformColumn": "calculation"
       },
       "choiceFilter": {
@@ -258,7 +258,7 @@
         "xlsformColumn": "le nom du fichier après le jeton de type"
       },
       "repeatCount": {
-        "whatItIs": "Fixe le nombre de fois où le repeat s'exécute — un nombre ou une expression référençant une réponse précédente telle que la taille du ménage. Laissez vide pour que les répondants ajoutent et suppriment eux-mêmes des répétitions.",
+        "whatItIs": "Fixe le nombre de fois où le repeat s'exécute — un nombre ou une expression référençant une réponse précédente telle que la taille du ménage. Si le nombre diminue ensuite, les répétitions déjà remplies ne sont pas supprimées. Laissez vide pour que les répondants ajoutent et suppriment eux-mêmes des répétitions.",
         "xlsformColumn": "repeat_count"
       },
       "saveTo": {
@@ -267,7 +267,7 @@
       },
       "labelMedia": {
         "whatItIs": "Joint une image, un extrait audio, une vidéo ou une « grande image » à ce libellé, traduisible par langue. Choisir ou téléverser un fichier le définit pour toutes les langues déclarées à la fois ; modifiez le fichier d'une langue précise depuis la grille de traductions.",
-        "xlsformColumn": "media::image / media::big-image / media::audio / media::video"
+        "xlsformColumn": "image / big-image / audio / video"
       },
       "defaultImage": {
         "whatItIs": "La photo modèle affichée avant que la personne interrogée ne l'annote, la dessine ou la signe. Requise pour les apparences annotate, draw et signature ; ignorée sinon.",

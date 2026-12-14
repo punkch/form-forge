@@ -55,7 +55,7 @@
         "3": "Les paramètres Valeur et Libellé deviennent des listes déroulantes répertoriant les vraies colonnes du fichier — les en-têtes CSV, ou les id, properties et geometry d'un fichier GeoJSON. Une colonne mal orthographiée est signalée dans Problèmes.",
         "4": "Cliquez sur « Voir le fichier » pour inspecter les données sous forme de tableau (500 premières lignes) sans quitter l'éditeur. Le même aperçu est disponible depuis la boîte de dialogue Pièces jointes du menu Outils de l'éditeur.",
         "5": "Filtrez les choix avec un filtre de choix qui fait correspondre une colonne du jeu de données à une réponse précédente ; les noms de colonnes inconnus sont signalés comme problèmes de niveau info.",
-        "6": "Pour les tables de correspondance, utilisez la question « External CSV » et lisez les valeurs avec pulldata() dans un calcul."
+        "6": "Pour les recherches de valeurs, utilisez la question « CSV externe » et lisez les valeurs avec une expression instance() dans un calcul (la page sur les jeux de données de la documentation ODK explique comment). pulldata() fonctionne aussi."
       }
     },
     "entities": {

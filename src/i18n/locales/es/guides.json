@@ -55,7 +55,7 @@
         "3": "Los parámetros Valor y Etiqueta se convierten en listas desplegables que muestran las columnas reales del archivo — los encabezados CSV, o los id, properties y geometry de un archivo GeoJSON. Una columna mal escrita se informa en Problemas.",
         "4": "Haga clic en «Ver archivo» para inspeccionar los datos como una tabla (las primeras 500 filas) sin salir del editor. La misma vista previa está disponible desde el cuadro de diálogo Adjuntos del menú Herramientas del editor.",
         "5": "Filtre las opciones con un filtro de opciones que compara una columna del conjunto de datos con una respuesta anterior; los nombres de columna desconocidos se marcan como problemas de nivel informativo.",
-        "6": "Para tablas de referencia, use la pregunta «External CSV» y lea los valores con pulldata() en un cálculo."
+        "6": "Para buscar valores, use la pregunta «CSV externo» y lea los valores con una expresión instance() en un cálculo (la página de conjuntos de datos de la documentación de ODK explica cómo). pulldata() también funciona."
       }
     },
     "entities": {
