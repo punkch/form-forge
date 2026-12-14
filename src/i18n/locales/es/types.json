@@ -129,7 +129,7 @@
       },
       "end": {
         "title": "Hora de finalización",
-        "description": "Registra cuándo se finalizó el llenado del formulario"
+        "description": "Registra cuándo se guardó por última vez el llenado del formulario"
       },
       "today": {
         "title": "Fecha de hoy",

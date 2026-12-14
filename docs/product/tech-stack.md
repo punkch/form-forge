@@ -7,7 +7,7 @@ Client-side-only single-page application; ships as static files. No backend, no 
 - **Vue 3.5** (Composition API, `<script setup lang="ts">`) + **vue-router 4** (hash history) + **Pinia 3**
 - **TypeScript ~5.9** strict (pinned below 7.x for vue-tsc compatibility; matches ODK's own pin)
 - **Vite 8** build, **pnpm** package manager
-- **PrimeVue 4.3.3** + **@primeuix/themes 1.0.3** — pinned to exactly the versions `@getodk/web-forms` bundles, with a byte-identical Aura-based ODK preset (blue `#3e9fcc` primary, slate surfaces, no cssLayer). Both installs keep `darkModeSelector: false`; light/dark/system + accent theming is delivered by committed static override CSS (see below), never by flipping PrimeVue's runtime dark mode
+- **PrimeVue 4.3.3** + **@primeuix/themes 1.0.3** — pinned to exactly the versions `@getodk/web-forms` bundles, with a byte-identical Aura-based ODK preset (since web-forms 1.2.0 the primary scale is `var(--odk-blue-*)`, primary 500 = blue-600 `#0a80a3`; slate surfaces, no cssLayer). Both installs keep `darkModeSelector: false`; light/dark/system + accent theming is delivered by committed static override CSS (see below), never by flipping PrimeVue's runtime dark mode
 - **@fontsource/roboto** + **primeicons**; design tokens mirrored from web-forms' injected `--odk-*` / `--p-*` custom properties (`src/styles/odk-tokens.css`)
 - **vue-draggable-plus** for drag-and-drop, with a keyboard command layer for accessibility/e2e determinism
 - **vue-i18n 11** (strict composition mode) — typed per-namespace catalogs in `src/i18n/locales/{en,fr,es}/` (en is the byte-stable source of truth; fr/es are complete mirrors enforced by the `MessageSchema` type, terminology anchored to ODK's own translations); first-run browser-language detection; UI chrome only (form-content translations are a separate product feature); RTL-ready via logical CSS properties + `dir` switching
@@ -19,7 +19,7 @@ The app supports a light/dark/system color-scheme preference and six accent pres
 
 ## Form engine integration
 
-- **@getodk/web-forms 1.0.0** — official ODK rendering engine for the live preview; mounted in an isolated child Vue app (its `webFormsPlugin` is never installed on the host app); attachments resolved from IndexedDB via `fetchFormAttachment`
+- **@getodk/web-forms 1.2.0** (peer `vue ^3.5.44`) — official ODK rendering engine for the live preview; mounted in an isolated child Vue app (its `webFormsPlugin` is never installed on the host app); attachments resolved from IndexedDB via `fetchFormAttachment`
 - **Own core engines** (`src/core/`, pure TS): XForm serializer/parser, native XLSForm reader/writer, `${field}` ↔ XPath expression module, validators — behavior pinned to **pyxform 4.5.0** via golden tests
 
 ## Storage

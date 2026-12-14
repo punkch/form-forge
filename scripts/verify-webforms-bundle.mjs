@@ -20,6 +20,7 @@ import {
   readBundleSources,
 } from './webforms-bundle-lib.mjs'
 import { generateAccentsCss, generateThemeDarkCss } from './theme-css-lib.mjs'
+import { ODK_BLUE, ODK_PRIMARY_SCALE } from '../src/styles/odk-preset.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 let failures = 0
@@ -42,19 +43,30 @@ for (const name of ourTokens.keys()) {
 if (bundleTokens.size === 0) fail('no --odk-* tokens found in bundle — extraction broken?')
 else if (failures === 0) ok(`${bundleTokens.size} --odk-* tokens match`)
 
-// 2. Primary scale parity
+// 2. Primary scale parity: the preset's references, and the hex copy of the
+// blue scale that the theme generators use for contrast math.
 const bundleScale = extractPrimaryScale(source)
-const presetTs = readFileSync(join(root, 'src/styles/odk-preset.ts'), 'utf8')
 if (bundleScale === null) {
-  fail('could not locate the #3e9fcc primary scale in the bundle')
+  fail('could not locate the odkThemePreset primary scale in the bundle')
 } else {
-  for (const [step, hex] of Object.entries(bundleScale)) {
-    if (!presetTs.toLowerCase().includes(hex)) {
-      fail(`primary.${step} ${hex} not present in odk-preset.ts`)
+  let scaleOk = true
+  for (const [step, value] of Object.entries(bundleScale)) {
+    if (ODK_PRIMARY_SCALE[step] !== value) {
+      scaleOk = false
+      fail(`primary.${step}: bundle="${value}" odk-preset.ts="${ODK_PRIMARY_SCALE[step]}"`)
     }
   }
-  ok(`primary scale (${Object.keys(bundleScale).length} steps) present in odk-preset.ts`)
+  if (scaleOk) ok(`primary scale (${Object.keys(bundleScale).length} steps) matches odk-preset.ts`)
 }
+let blueOk = true
+for (const [step, hex] of Object.entries(ODK_BLUE)) {
+  const bundleHex = bundleTokens.get(`--odk-blue-${step}`)
+  if (bundleHex?.toLowerCase() !== hex) {
+    blueOk = false
+    fail(`ODK_BLUE.${step}: bundle="${bundleHex}" odk-preset.ts="${hex}"`)
+  }
+}
+if (blueOk) ok(`ODK_BLUE (${Object.keys(ODK_BLUE).length} steps) matches the bundle's --odk-blue-* tokens`)
 
 // 3. PrimeVue version pins
 const versions = bundledPrimeVueVersions()

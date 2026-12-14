@@ -389,6 +389,16 @@ Delivered:
   new `canvas` workflow guide, extended keyboard/templates guides and a
   first-use callout, in en/fr/es.
 
+- ✅ **Web Forms 1.2.0 and current ODK help** — delivered 2026-12-14
+  (`docs/specs/2026-12-14-1513-web-forms-1-2-and-help/`). The preview engine
+  goes from `@getodk/web-forms` 1.0.0 to 1.2.0 (vue `^3.5.47`; PrimeVue and
+  `@primeuix` pins unchanged). Tokens and preset are byte-identical again
+  (the primary scale is now `var(--odk-blue-*)`, blue accent `#0a80a3`); a
+  `:root[data-ff-accent]` rule keeps accents tinting the preview, and the
+  blue accent gets AA clamps. Follow-selection ignores the new guidance
+  hint. The help, guides and question-type data follow the ODK documents of
+  2026-12-11 (CC BY 4.0, Get ODK Inc.).
+
 - ✅ **WCAG AA remediation across the theming matrix** — delivered
   2026-07-23 (`docs/specs/2026-07-23-1748-a11y-wcag-aa-remediation/`), from a
   live Lighthouse + axe audit that found 5 violation families across

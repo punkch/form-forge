@@ -140,7 +140,7 @@ const onKeydown = (event: KeyboardEvent): void => {
 .split-handle:hover::after,
 .split-handle:focus-visible::after,
 .split-handle.dragging::after {
-  background: var(--p-primary-500, #3e9fcc);
+  background: var(--p-primary-500, #0a80a3);
 }
 
 /* Forced-colors (Windows Contrast Themes) forces backgrounds to a flat

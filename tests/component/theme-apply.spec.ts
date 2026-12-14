@@ -99,7 +99,7 @@ describe('applyTheme', () => {
 
   it('renders the blue default accent hex in light', () => {
     applyTheme('light', 'blue', 'normal')
-    expect(metaContent('theme-color')).toBe('#3e9fcc')
+    expect(metaContent('theme-color')).toBe('#0a80a3')
   })
 
   it('updates an existing meta rather than duplicating it', () => {

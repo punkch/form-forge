@@ -129,7 +129,7 @@
       },
       "end": {
         "title": "End time",
-        "description": "Record when the form entry was finalized"
+        "description": "Record when the form entry was last saved"
       },
       "today": {
         "title": "Today",

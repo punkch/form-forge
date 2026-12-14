@@ -9,7 +9,7 @@
         "searchPlaceholder": "Search question types",
         "noMatches": "No question types match your search.",
         "back": "All question types",
-        "attribution": "Adapted from the ODK Documentation.",
+        "attribution": "Adapted, with changes, from the ODK Documentation © Get ODK Inc.",
         "attributionLink": "docs.getodk.org",
         "attributionLicense": "CC BY 4.0"
       },
@@ -40,20 +40,20 @@
     },
     "types": {
       "text": {
-        "whatItDoes": "Asks for free-form text. Respondents type an answer with the on-screen keyboard into a single-line input by default. Appearances can switch to a numeric keypad, a multi-line text area, a masked (password-style) input, or a button that opens the value as a URL.",
-        "xlsformNotes": "Type token: text. Values are saved exactly as typed. Set the appearance column to change the input style, and use the constraint column to restrict what is accepted."
+        "whatItDoes": "Asks for free-form text. By default, respondents type a one-line answer with the on-screen keyboard. Appearances change this to a numeric keypad, a text area of 4 rows (multiline), a masked (password-style) input, or a button that opens the value as a URL.",
+        "xlsformNotes": "Type token: text. Values are saved exactly as typed. Set the appearance column to change the input style, and use the constraint column to restrict what is accepted. For a taller text area, XLSForm has the rows parameter (for example: rows=15). Form Forge keeps rows in the XLSForm file but does not write it to the XForm yet. Web Forms does not support the url, printer and ex: appearances."
       },
       "integer": {
         "whatItDoes": "Asks for a whole number using a numeric keypad. Values are limited to nine digits in ODK Collect. The counter appearance turns the input into tap-to-increment buttons.",
-        "xlsformNotes": "Type token: integer. Stored as a whole number — the keypad rejects decimals. Use the constraint column for range checks, for example: . >= 0 and . <= 120."
+        "xlsformNotes": "Type token: integer. Stored as a whole number — the keypad rejects decimals. Use the constraint column for range checks, for example: . >= 0 and . <= 120. Web Forms does not support the counter and ex: appearances."
       },
       "decimal": {
         "whatItDoes": "Asks for a decimal number on a numeric keypad that allows a decimal point — useful for measurements such as weight or height. The bearing appearance captures a compass direction from the device sensor instead.",
-        "xlsformNotes": "Type token: decimal. Stored as a floating-point number (15 digits of precision in Collect). Constraints compare numerically, for example: . > 0."
+        "xlsformNotes": "Type token: decimal. Stored as a decimal number. Collect accepts at most 15 characters (14 digits and the decimal point). Constraints compare numerically, for example: . > 0. Web Forms does not support the bearing and ex: appearances."
       },
       "range": {
         "whatItDoes": "Lets respondents pick a number from a bounded range, shown as a slider by default. Appearances switch to a vertical slider, a value picker, or a star rating. The bounds and step size come from the question's parameters.",
-        "xlsformNotes": "Type token: range. Set start, end and step in the parameters column (for example: start=1 end=10 step=1). Whole-number parameters store an integer; any decimal parameter stores a decimal."
+        "xlsformNotes": "Type token: range. Set start, end and step in the parameters column (for example: start=1 end=10 step=1). If you leave them out, they are 1, 10 and 1. Whole-number parameters store an integer; any decimal parameter stores a decimal. XLSForm also has tick_interval (the space between tick marks), placeholder (where the line shows before there is an answer; it saves no value) and tick_labelset (a choice list whose names are tick values). Form Forge keeps these three in the XLSForm file but does not write them to the XForm yet."
       },
       "note": {
         "whatItDoes": "Displays read-only text to the respondent — instructions, section introductions or warnings — without collecting an answer. Notes can show values from earlier answers inside their label.",
@@ -65,23 +65,23 @@
       },
       "acknowledge": {
         "whatItDoes": "Shows a statement with a single confirmation control. Respondents tap to confirm they have read or done something, and the confirmation is recorded.",
-        "xlsformNotes": "Type token: acknowledge (a trigger element in the XForm). Stores the string OK once confirmed, otherwise stays empty. Useful for consent confirmations and checklists."
+        "xlsformNotes": "Type token: acknowledge, or trigger for the same question (a trigger element in the XForm). Stores the string OK once confirmed, otherwise stays empty. Useful for consent confirmations and checklists."
       },
       "select_one": {
         "whatItDoes": "Asks respondents to pick exactly one choice from a list, shown as radio buttons by default. Appearances can render a dropdown, a searchable list, columns, a Likert scale, an image map, or choices on a map.",
-        "xlsformNotes": "Type token: select_one followed by the choice list name (for example: select_one yes_no). Choices live on the choices sheet with name and label columns; use choice_filter for cascading selects and the parameters column for randomize and seed."
+        "xlsformNotes": "Type token: select_one followed by the choice list name (for example: select_one yes_no). Choices live on the choices sheet with name and label columns; use choice_filter for cascading selects and the parameters column for randomize and seed. Web Forms does not support the image-map appearance."
       },
       "select_multiple": {
-        "whatItDoes": "Asks respondents to tick any number of choices from a list of checkboxes. The same layout appearances as select one apply — dropdown, search, columns, no-buttons.",
-        "xlsformNotes": "Type token: select_multiple followed by the list name. The answer is a space-separated list of choice names, so choice names must not contain spaces. Use selected(., 'name') to test membership in logic."
+        "whatItDoes": "Asks respondents to tick any number of choices from a list of checkboxes. The answer keeps the order in which the choices were ticked. Most select one appearances apply, such as dropdown, search, columns and no-buttons. The quick appearance does not apply.",
+        "xlsformNotes": "Type token: select_multiple followed by the list name. The answer is a space-separated list of choice names, so choice names must not contain spaces. Use selected(., 'name') to test membership in logic. Web Forms does not support the image-map appearance."
       },
       "select_one_from_file": {
-        "whatItDoes": "Like select one, but the choices come from an attached CSV, XML or GeoJSON file instead of the choices sheet. Ideal for long or frequently updated lists such as facilities or administrative areas.",
-        "xlsformNotes": "Type token: select_one_from_file followed by the filename (for example: select_one_from_file hospitals.csv). The file needs name and label columns by default; override them with the value and label parameters."
+        "whatItDoes": "Like select one, but the choices come from an attached CSV, XML or GeoJSON file instead of the choices sheet. Ideal for long or frequently updated lists such as facilities or administrative areas. The select one appearances apply too, for example map for a GeoJSON file.",
+        "xlsformNotes": "Type token: select_one_from_file followed by the filename (for example: select_one_from_file hospitals.csv). By default, a CSV or XML file gives the name and label columns, and a GeoJSON file gives id and title. Change them with the value and label parameters. Web Forms does not support the image-map appearance."
       },
       "select_multiple_from_file": {
-        "whatItDoes": "Like select multiple, but the choices are read from an attached CSV, XML or GeoJSON file. Respondents can tick any number of the file's rows.",
-        "xlsformNotes": "Type token: select_multiple_from_file followed by the filename. Selected row names are stored space-separated, so the file's name column values must not contain spaces."
+        "whatItDoes": "Like select multiple, but the choices are read from an attached CSV, XML or GeoJSON file. Respondents can tick any number of the file's rows. The select multiple appearances apply too.",
+        "xlsformNotes": "Type token: select_multiple_from_file followed by the filename. Selected row names are stored space-separated, so the file's name column values must not contain spaces. Web Forms does not support the image-map appearance."
       },
       "rank": {
         "whatItDoes": "Asks respondents to put all choices of a list into their preferred order by moving items up and down. Every item must be ranked; the resulting order is the answer.",
@@ -96,55 +96,55 @@
         "xlsformNotes": "Written as begin_repeat and end_repeat rows. Set repeat_count to control the number of iterations from data; use indexed-repeat() or position(..) to reference answers across iterations."
       },
       "date": {
-        "whatItDoes": "Asks for a calendar date with a date picker. Appearances offer spinner input, month-and-year or year-only precision, and several non-Gregorian calendars such as Ethiopian, Coptic, Islamic, Bikram Sambat, Myanmar and Persian.",
-        "xlsformNotes": "Type token: date. Stored in YYYY-MM-DD format. Compare dates in logic with today() and date(); month-year and year appearances still store a full date."
+        "whatItDoes": "Asks for a calendar date with a date picker. Appearances offer spinner input (no-calendar), month-and-year or year-only input, and non-Gregorian calendars: Ethiopian, Coptic, Islamic, Bikram Sambat, Myanmar, Persian and Buddhist. A non-Gregorian calendar is for input only: the value is stored as a Gregorian date.",
+        "xlsformNotes": "Type token: date. Stored in YYYY-MM-DD format. Compare dates in logic with today() and date(); month-year and year appearances still store a full date. Web Forms does not support no-calendar or the Ethiopian, Coptic, Islamic, Bikram Sambat, Myanmar and Persian calendars."
       },
       "time": {
         "whatItDoes": "Asks for a time of day with a clock-style picker. The stored value keeps the device's timezone offset at capture time.",
-        "xlsformNotes": "Type token: time. Stored as HH:MM:SS with a timezone offset. For a point in time tied to a specific date, prefer a date and time question."
+        "xlsformNotes": "Type token: time. Stored as HH:MM:SS with a timezone offset. Because of the offset, a time can show one hour off after a daylight-saving change or in a different time zone. For a usual time of day (for example: when do you wake up?), use a select or an integer question. For a point in time tied to a specific date, prefer a date and time question."
       },
       "datetime": {
         "whatItDoes": "Asks for a date and a time together in one question, using a combined picker. Use it when the exact moment matters, such as symptom onset or an appointment.",
-        "xlsformNotes": "Type token: dateTime. Stored as an ISO 8601 timestamp with timezone offset."
+        "xlsformNotes": "Type token: dateTime. Stored as an ISO 8601 timestamp with timezone offset. Web Forms does not support the no-calendar appearance."
       },
       "geopoint": {
         "whatItDoes": "Records a single GPS location — latitude, longitude, altitude and accuracy. By default it captures the current position; map appearances let the respondent view the point or place it manually.",
-        "xlsformNotes": "Type token: geopoint. Stored as space-separated latitude, longitude, altitude and accuracy. Use the capture-accuracy and warning-accuracy parameters to tune capture quality."
+        "xlsformNotes": "Type token: geopoint. Stored as space-separated latitude, longitude, altitude and accuracy. Use the capture-accuracy and warning-accuracy parameters to tune capture quality, and allow-mock-accuracy to accept mock locations. With the maps or placement-map appearance, XLSForm also has the reference-geometry parameter: it shows the geometry of a dataset or a repeat on the map as a guide. Form Forge keeps it in the XLSForm file but does not write it to the XForm yet. Web Forms does not support hide-input or reference-geometry."
       },
       "geotrace": {
         "whatItDoes": "Records an ordered line of two or more GPS points — drawn on a map, captured point by point, or recorded automatically while moving. Used for paths, roads and boundaries that do not close.",
-        "xlsformNotes": "Type token: geotrace. Stored as a semicolon-separated list of geopoints."
+        "xlsformNotes": "Type token: geotrace. Stored as a semicolon-separated list of geopoints. XLSForm also has two parameters: incremental=true shows the constraint message at once when a point breaks the constraint, and reference-geometry shows the geometry of a dataset or a repeat on the map as a guide. Form Forge keeps them in the XLSForm file but does not write them to the XForm yet. Web Forms does not support these parameters or the hide-input appearance."
       },
       "geoshape": {
         "whatItDoes": "Records a closed polygon of three or more GPS points, captured or drawn on a map; the last point connects back to the first. Used for plots, buildings and area boundaries.",
-        "xlsformNotes": "Type token: geoshape. Stored as a semicolon-separated list of geopoints whose first and last points are identical. area(.) computes the enclosed area in square meters."
+        "xlsformNotes": "Type token: geoshape. Stored as a semicolon-separated list of geopoints whose first and last points are identical. area(.) computes the enclosed area in square meters. XLSForm also has two parameters: incremental=true shows the constraint message at once when a point breaks the constraint, and reference-geometry shows the geometry of a dataset or a repeat on the map as a guide. Form Forge keeps them in the XLSForm file but does not write them to the XForm yet. Web Forms does not support these parameters or the hide-input appearance."
       },
       "start-geopoint": {
         "whatItDoes": "Silently captures the device location once, as soon as the form is opened. Respondents see nothing on screen, and enumerators cannot forget the reading the way they can with a manual geopoint question.",
-        "xlsformNotes": "Type token: start-geopoint. A background metadata question with no label and no screen; one per form. The captured geopoint is saved with the submission."
+        "xlsformNotes": "Type token: start-geopoint. A background metadata question with no label and no screen. You can add more than one; all get the same value. Collect keeps the most accurate reading that it gets in 20 seconds. The captured geopoint is saved with the submission."
       },
       "image": {
         "whatItDoes": "Captures a photo with the camera or picks one from the gallery. Appearances support the front (selfie) camera, drawing, annotating an existing photo, and signature capture. The annotate, draw and signature appearances start from a template photo set on the Default value field, which the respondent then marks up.",
-        "xlsformNotes": "Type token: image. The photo is attached to the submission and its filename stored as the answer. Use the max-pixels parameter to downscale large photos before upload. For annotate/draw/signature, the default column names the template attachment (pyxform stores it as jr://images/<file>)."
+        "xlsformNotes": "Type token: image. The photo is attached to the submission and its filename stored as the answer. Use the max-pixels parameter to downscale large photos before upload. For annotate/draw/signature, the default column names the template attachment (pyxform stores it as jr://images/<file>). The appearance selfie is the old name of new-front. XLSForm also has the app parameter (the package name of a camera app, from Collect v2024.1.0); Form Forge keeps it in the XLSForm file but does not write it to the XForm yet. Web Forms does not support the new, new-front and ex: appearances."
       },
       "audio": {
         "whatItDoes": "Records an audio clip with the device's recorder or picks an existing file. Recording quality can be tuned, or capture delegated to an external recorder app.",
-        "xlsformNotes": "Type token: audio. The recording is attached to the submission and its filename stored as the answer. Set the quality parameter to normal, low, voice-only or external."
+        "xlsformNotes": "Type token: audio. The recording is attached to the submission and its filename stored as the answer. Set the quality parameter to normal, low, voice-only or external. Web Forms does not support the quality parameter or the new and ex: appearances."
       },
       "background-audio": {
-        "whatItDoes": "Records audio continuously in the background for the whole form-filling session — useful for interview quality review. Collect shows a recording indicator without interrupting the respondent. Collect only.",
+        "whatItDoes": "Records audio continuously in the background for the whole form-filling session — useful for interview quality review. Collect shows a recording indicator without interrupting the respondent. Collect only: Enketo and Web Forms do not support it.",
         "xlsformNotes": "Type token: background-audio. Add at most one per form; the recording is attached when the form is finalized. Set the quality parameter to trade file size against fidelity."
       },
       "video": {
         "whatItDoes": "Records a video with the camera or selects an existing one from the device. The new appearance forces a fresh capture instead of gallery selection.",
-        "xlsformNotes": "Type token: video. The video file is attached to the submission and its filename stored as the answer. Large files can slow submission uploads noticeably."
+        "xlsformNotes": "Type token: video. The video file is attached to the submission and its filename stored as the answer. Large files can slow submission uploads noticeably. Web Forms does not support the new and ex: appearances."
       },
       "file": {
         "whatItDoes": "Lets respondents attach an arbitrary document — a PDF, spreadsheet, or any other file the device can provide.",
-        "xlsformNotes": "Type token: file. The chosen file is attached to the submission and its filename stored as the answer."
+        "xlsformNotes": "Type token: file. The chosen file is attached to the submission and its filename stored as the answer. Web Forms does not support the ex: appearance."
       },
       "barcode": {
-        "whatItDoes": "Scans a barcode or QR code with the camera and stores the decoded text. The hidden-answer appearance keeps the scanned value off the screen. Collect only.",
+        "whatItDoes": "Scans a barcode or QR code with the camera and stores the decoded text. The hidden-answer appearance keeps the scanned value off the screen, and the front appearance scans with the front camera (no flash). Collect only: Enketo and Web Forms do not support it.",
         "xlsformNotes": "Type token: barcode. Stores the decoded string. Post-process the value with a follow-up calculate question if you need to extract parts of it."
       },
       "csv-external": {
@@ -165,23 +165,23 @@
       },
       "deviceid": {
         "whatItDoes": "Records a unique identifier of the device that collected the data. Invisible metadata, useful for tracing submissions back to specific phones or enumerator kits.",
-        "xlsformNotes": "Type token: deviceid. In Collect this is a per-install identifier — reinstalling the app changes it. Enketo records a browser-based identifier."
+        "xlsformNotes": "Type token: deviceid. In Collect this is a random 16-character ID with the prefix collect::, made for each install of the app. It is the same in all projects; only a new install changes it. Enketo records a browser-based identifier."
       },
       "username": {
         "whatItDoes": "Records the username configured in the app's settings or the logged-in server account. Invisible metadata for attributing submissions to enumerators.",
         "xlsformNotes": "Type token: username. Empty when no username is configured on the device or server."
       },
       "phonenumber": {
-        "whatItDoes": "Records the phone number of the device's SIM when the platform exposes it. Invisible metadata. Collect only.",
-        "xlsformNotes": "Type token: phonenumber. Often empty — many devices and carriers do not expose the number to apps."
+        "whatItDoes": "Records the phone number that is set in Collect's form metadata settings. Invisible metadata. Collect only.",
+        "xlsformNotes": "Type token: phonenumber. Empty unless a phone number is set in Collect's settings."
       },
       "email": {
         "whatItDoes": "Records the email address configured in Collect's user settings. Invisible metadata. Collect only.",
         "xlsformNotes": "Type token: email. Empty unless the enumerator has filled the email field in Collect's settings."
       },
       "audit": {
-        "whatItDoes": "Silently logs how the form was filled — screens visited, answer changes, timestamps and optionally locations — into a CSV attached to the submission. Powerful for data-quality review. Collect only.",
-        "xlsformNotes": "Type token: audit. One per form. The parameters column enables location tracking (location-priority and intervals) and answer-change tracking (track-changes, identify-user)."
+        "whatItDoes": "Silently logs how the form was filled — screens visited, answer changes, timestamps and optionally locations — into a CSV attached to the submission. Powerful for data-quality review. Collect only: Enketo and Web Forms do not support it.",
+        "xlsformNotes": "Type token: audit. At most one per form. For locations, set all three of location-priority, location-min-interval and location-max-age; location-max-age must be at least location-min-interval. track-changes=true logs old and new answers, and identify-user=true asks the enumerator who they are before they fill or edit the form. track-changes-reasons takes the value on-form-edit (not true): Collect then asks for a reason before changes to a saved form are saved. The checkbox in this panel writes true, so set on-form-edit in the XLSForm file."
       },
       "simserial": {
         "whatItDoes": "Legacy metadata that recorded the serial number of the device's SIM card. Modern Android blocks this read, so it records blank; kept so older forms still import.",
@@ -202,7 +202,7 @@
         "xlsformColumn": "hint"
       },
       "guidanceHint": {
-        "whatItIs": "Longer guidance for enumerators, kept out of the way — Collect shows it collapsed or only when the device's guidance setting is on. Use it for training detail that would clutter the hint. Translatable per language.",
+        "whatItIs": "Longer guidance for enumerators, kept out of the way. Collect shows it according to the device's guidance setting; from Collect v2026.1.0 the default is collapsed. Use it for training detail that would clutter the hint. Translatable per language.",
         "xlsformColumn": "guidance_hint"
       },
       "name": {
@@ -214,7 +214,7 @@
         "xlsformColumn": "appearance"
       },
       "defaultValue": {
-        "whatItIs": "The answer pre-filled when the question first appears; respondents can change it. The value must match the stored format of the type — for selects, a choice name.",
+        "whatItIs": "The answer pre-filled when the question first appears; respondents can change it. The value must match the stored format of the type — for selects, a choice name. Media questions take no default, except a fixed image (for example, a template to annotate).",
         "xlsformColumn": "default"
       },
       "required": {
@@ -230,7 +230,7 @@
         "xlsformColumn": "relevant"
       },
       "constraint": {
-        "whatItIs": "Validation that the entered answer must satisfy, written against . (the current answer). Respondents cannot continue until it passes — pair it with a constraint message that explains why.",
+        "whatItIs": "Validation that the entered answer must satisfy, written against . (the current answer). Respondents cannot continue until it passes — pair it with a constraint message that explains why. An empty answer is not checked; make the question required to stop empty answers.",
         "xlsformColumn": "constraint"
       },
       "constraintMessage": {
@@ -242,7 +242,7 @@
         "xlsformColumn": "required_message"
       },
       "calculation": {
-        "whatItIs": "An expression evaluated while the form is filled; its result becomes the question's value. On visible questions it overwrites the answer whenever referenced values change.",
+        "whatItIs": "An expression evaluated while the form is filled; its result becomes the question's value. On a question that respondents see, the calculation runs again when the form is saved and replaces their answer. To calculate only when one answer changes, XLSForm has the trigger column; Form Forge writes only the first question of a trigger list to the XForm.",
         "xlsformColumn": "calculation"
       },
       "choiceFilter": {
@@ -258,7 +258,7 @@
         "xlsformColumn": "the filename after the type token"
       },
       "repeatCount": {
-        "whatItIs": "Fixes how many times the repeat runs — a number or an expression referencing an earlier answer such as household size. Leave empty to let respondents add and remove repetitions themselves.",
+        "whatItIs": "Fixes how many times the repeat runs — a number or an expression referencing an earlier answer such as household size. If the count goes down later, the repeats already filled are not deleted. Leave empty to let respondents add and remove repetitions themselves.",
         "xlsformColumn": "repeat_count"
       },
       "saveTo": {
@@ -267,7 +267,7 @@
       },
       "labelMedia": {
         "whatItIs": "Attaches an image, audio clip, video or a larger \"big image\" alongside this label, translatable per language. Picking or uploading a file sets it for every declared language at once; edit an individual language's file from the Translations grid.",
-        "xlsformColumn": "media::image / media::big-image / media::audio / media::video"
+        "xlsformColumn": "image / big-image / audio / video"
       },
       "defaultImage": {
         "whatItIs": "The template photo shown before the respondent annotates, draws on, or signs it. Required for the annotate, draw and signature appearances; ignored otherwise.",

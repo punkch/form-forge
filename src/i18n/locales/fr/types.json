@@ -129,7 +129,7 @@
       },
       "end": {
         "title": "Heure de fin",
-        "description": "Enregistre la finalisation de la saisie du formulaire"
+        "description": "Enregistre la dernière sauvegarde de la saisie du formulaire"
       },
       "today": {
         "title": "Date du jour",

@@ -76,6 +76,6 @@ const TABS = [
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--p-primary-500, #3e9fcc);
+  background: var(--p-primary-500, #0a80a3);
 }
 </style>

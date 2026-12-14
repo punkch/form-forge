@@ -9,11 +9,18 @@ Forge is a community project and is not affiliated with or endorsed by ODK.
 The in-app help content — the question-type reference, property-field help,
 workflow guides, and the question-type descriptions and platform-support
 flags shown in the builder — is **adapted from the
-[ODK Documentation](https://docs.getodk.org/)**, © ODK and the ODK
+[ODK Documentation](https://docs.getodk.org/)**, © Get ODK Inc. and the ODK
 Documentation contributors, licensed under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-Changes were made: the material was condensed, reworded and restructured for
-this builder's UI, and translated into French and Spanish.
+
+- Creator: Get ODK Inc. and the ODK Documentation contributors.
+- Source: [github.com/getodk/docs](https://github.com/getodk/docs), published
+  at [docs.getodk.org](https://docs.getodk.org/).
+- Version used: commit
+  [`984edd06a0debdcdfdd09178ecb1118de5edc389`](https://github.com/getodk/docs/tree/984edd06a0debdcdfdd09178ecb1118de5edc389)
+  of 2026-12-11.
+- Changes made: the material was condensed, reworded and restructured for
+  this builder's UI, and translated into French and Spanish.
 
 Adapted material lives in:
 
@@ -32,6 +39,14 @@ token block and the PrimeVue theme preset bundled inside
 [`@getodk/web-forms`](https://github.com/getodk/web-forms), © ODK,
 licensed under the [Apache License 2.0](https://github.com/getodk/web-forms/blob/main/LICENSE).
 `@getodk/web-forms` is also a runtime dependency (the live form preview).
+
+The Web Forms support notes in the help content ("Web Forms does not
+support …") come from the Web Forms 1.2.0 feature matrix,
+`packages/web-forms/feature-matrix.json` in
+[getodk/central-frontend at tag v2026.4.0](https://github.com/getodk/central-frontend/tree/v2026.4.0),
+"Copyright 2017 ODK Central Developers" (its `NOTICE`), licensed under the
+[Apache License 2.0](https://github.com/getodk/central-frontend/blob/v2026.4.0/LICENSE).
+The notes restate which items the matrix marks as not supported.
 
 ## pyxform — BSD 2-Clause
 

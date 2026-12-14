@@ -47,4 +47,28 @@ test.describe('preview follows canvas selection', () => {
     await expect(early).toBeInViewport()
     await expect(late).not.toBeInViewport()
   })
+
+  test('hint-only questions with a guidance hint are still followed', async ({ page }) => {
+    // web-forms 1.2.0 renders the guidance hint inside the same `.hint`
+    // element (a collapsed <details>), so the matcher must ignore it.
+    await createForm(page, 'Follow Guidance Flow')
+    const hintFor = (n: number): string => `Hint ${String(n).padStart(2, '0')}`
+    for (let i = 1; i <= QUESTION_COUNT; i++) {
+      await addQuestion(page, 'text')
+      await page.getByTestId('prop-label').fill('')
+      await page.getByTestId('prop-hint').fill(hintFor(i))
+      await page.getByTestId('prop-guidance-hint').fill(`Guidance ${String(i).padStart(2, '0')}`)
+    }
+    await page.getByTestId('node-card-text').click()
+
+    await page.getByTestId('preview-button').click()
+    const previewPanel = page.getByTestId('preview-panel')
+    await expect(page.getByTestId('preview-host')).toBeVisible({ timeout: 30_000 })
+    await expect(previewPanel.getByText(hintFor(1), { exact: true })).toBeVisible({ timeout: 10_000 })
+
+    const late = previewPanel.locator('.question-container').filter({ hasText: hintFor(11) })
+    await expect(late).not.toBeInViewport()
+    await page.getByTestId('node-card-text_11').click()
+    await expect(late).toBeInViewport()
+  })
 })

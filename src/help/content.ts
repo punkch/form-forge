@@ -5,7 +5,11 @@
  * the typed index into it, so vue-tsc catches a missing or misspelled
  * catalog key at compile time.
  *
- * Content is adapted from the ODK Documentation (docs.getodk.org).
+ * Content is adapted from the ODK Documentation (docs.getodk.org,
+ * © Get ODK Inc., CC BY 4.0), checked against github.com/getodk/docs at
+ * commit 984edd06a0debdcdfdd09178ecb1118de5edc389 (2026-12-11). Web Forms
+ * support notes follow the Web Forms 1.2.0 feature matrix in
+ * github.com/getodk/central-frontend at tag v2026.4.0. See NOTICE.md.
  */
 import type { QuestionTypeDefinition } from '@/core/registry/question-types'
 import type { MessageKey } from '@/i18n'

@@ -167,6 +167,17 @@ watch(() => props.formRecordId, () => {
 })
 onBeforeUnmount(() => { generation++; destroyChild() })
 
+/** Text of a rendered hint without its guidance. Since web-forms 1.2.0 the
+ * `.hint` element also holds the guidance hint in a `<details>` block (its
+ * summary label + the guidance text), which the model's `hint` never
+ * contains — read only the plain hint so hint-only questions still match. */
+const hintText = (hint: Element | null): string => {
+  if (hint === null) return ''
+  const copy = hint.cloneNode(true) as Element
+  for (const details of copy.querySelectorAll('details')) details.remove()
+  return copy.textContent ?? ''
+}
+
 /** Scroll the rendered question matching `target` into view and, optionally,
  * flash it. Benign-failure: returns false rather than throwing (unresolved
  * match, no mounted DOM) — the caller ignores a false return. */
@@ -175,7 +186,7 @@ const followQuestion = (target: FollowTarget, opts: { flash: boolean }): boolean
   const containers = [...mountEl.value.querySelectorAll<HTMLElement>('.question-container')]
   const rendered: RenderedQuestion[] = containers.map((el) => ({
     label: normalizeText(el.querySelector('.control-text label')?.textContent ?? ''),
-    hint: normalizeText(el.querySelector('.control-text .hint')?.textContent ?? ''),
+    hint: normalizeText(hintText(el.querySelector('.control-text .hint'))),
   }))
   const index = resolveRenderedIndex(target.entries, target.targetIndex, rendered)
   if (index === null) return false
@@ -246,15 +257,17 @@ defineExpose({ followQuestion })
   min-height: 100%;
   width: min(var(--builder-preview-content-width, 100%), 100%);
   margin-inline: auto;
-  /* web-forms renders its error banner (e.g. the geolocation "Location
-     unavailable" notice) as `position: fixed; top: 1rem` — anchored to the
-     viewport, which is correct for a full-page form but here pins it over the
-     app toolbar and blocks the Preview/Export/Publish buttons. Layout
-     containment makes this element (the rendered form frame) the containing
-     block for fixed descendants, so the banner re-anchors to the form: it
-     stays inside the preview and, in device-preset mode, lines up with the
-     device frame instead of spanning the wider pane. Extends the existing
-     guarantee that web-forms' own UI never overlays outside the pane. */
+  /* web-forms renders some UI as `position: fixed` — anchored to the
+     viewport, which is correct for a full-page form but here would pin it
+     over the app toolbar and block the Preview/Export/Publish buttons. Since
+     1.2.0 the error banner is `position: sticky` (it sticks inside the
+     `.preview-host` scroller, no help needed), but the full-screen map and
+     drawing/signature canvas are still `position: fixed`. Layout containment
+     makes this element (the rendered form frame) the containing block for
+     fixed descendants, so they stay inside the preview and, in device-preset
+     mode, line up with the device frame instead of spanning the wider pane.
+     Keeps the guarantee that web-forms' own UI never overlays outside the
+     pane. */
   contain: layout;
 }
 

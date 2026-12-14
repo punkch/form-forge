@@ -2,25 +2,56 @@ import { definePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura'
 
 /**
- * Byte-identical to the odkThemePreset bundled inside @getodk/web-forms 1.0.0
+ * Byte-identical to the odkThemePreset bundled inside @getodk/web-forms 1.2.0
  * (ODK blue primary scale + slate surfaces). Keeping the host preset identical
  * makes the duplicate :root { --p-* } injections idempotent, so the bundled
  * PrimeVue inside web-forms cannot cause visual drift.
  * Guarded by tests/unit/theme-parity.spec.ts.
+ *
+ * Since 1.2.0 the scale points at the `--odk-blue-*` tokens (odk-tokens.css),
+ * shifted one step: primary 500 is blue-600, and 900 and 950 are both
+ * blue-950.
  */
 export const ODK_PRIMARY_SCALE = {
-  50: '#e9f8ff',
-  100: '#c7e6f5',
-  200: '#a5d4eb',
-  300: '#82c3e0',
-  400: '#60b1d6',
-  500: '#3e9fcc',
-  600: '#3488af',
-  700: '#297193',
-  800: '#1f5976',
-  900: '#14425a',
-  950: '#0a2b3d',
+  50: 'var(--odk-blue-100)',
+  100: 'var(--odk-blue-200)',
+  200: 'var(--odk-blue-300)',
+  300: 'var(--odk-blue-400)',
+  400: 'var(--odk-blue-500)',
+  500: 'var(--odk-blue-600)',
+  600: 'var(--odk-blue-700)',
+  700: 'var(--odk-blue-800)',
+  800: 'var(--odk-blue-900)',
+  900: 'var(--odk-blue-950)',
+  950: 'var(--odk-blue-950)',
 } as const
+
+/** The `--odk-blue-*` values of odk-tokens.css (parity-checked against the bundle). */
+export const ODK_BLUE = {
+  50: '#eef8fb',
+  100: '#d5eef5',
+  200: '#abdcea',
+  300: '#75c3da',
+  400: '#3aa5c5',
+  500: '#1592b6',
+  600: '#0a80a3',
+  700: '#086c8a',
+  800: '#075a73',
+  900: '#064a5e',
+  950: '#03303d',
+} as const
+
+/**
+ * ODK_PRIMARY_SCALE with each `var(--odk-blue-N)` resolved to its hex value.
+ * Build-time contrast math (scripts/theme-css-lib.mjs) needs hex values, and
+ * Node cannot resolve `var()`.
+ */
+export const ODK_PRIMARY_HEX = Object.fromEntries(
+  Object.entries(ODK_PRIMARY_SCALE).map(([step, ref]) => {
+    const blue = Number(/--odk-blue-(\d+)/.exec(ref)?.[1]) as keyof typeof ODK_BLUE
+    return [step, ODK_BLUE[blue]]
+  })
+) as Record<keyof typeof ODK_PRIMARY_SCALE, string>
 
 /**
  * Slate ramp shared by both schemes. In light it makes builder surfaces slate-

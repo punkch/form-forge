@@ -121,6 +121,14 @@ const selectAppearances: AppearanceOption[] = [
   { name: 'list', description: 'Show horizontal buttons with their labels', collectSupported: true, enketoSupported: true },
 ]
 
+/** Single selects add three appearances; the same set applies to choices from a file. */
+const singleSelectAppearances: AppearanceOption[] = [
+  ...selectAppearances,
+  { name: 'quick', description: 'Advance to the next question after selection', collectSupported: true, enketoSupported: false },
+  { name: 'likert', description: 'Horizontal Likert scale', collectSupported: true, enketoSupported: true },
+  { name: 'map', description: 'Show choices on a map using their geometry column', collectSupported: true, enketoSupported: false },
+]
+
 export const questionTypeRegistry: Record<string, QuestionTypeDefinition> = {
   text: {
     type: 'text',
@@ -134,10 +142,10 @@ export const questionTypeRegistry: Record<string, QuestionTypeDefinition> = {
     enketoSupported: true,
     appearances: [
       { name: 'numbers', description: 'Numeric keypad, value saved as text', collectSupported: true, enketoSupported: true },
-      { name: 'multiline', description: 'Multi-line text area', collectSupported: false, enketoSupported: true },
+      { name: 'multiline', description: 'Text area of 4 rows', collectSupported: true, enketoSupported: true },
       { name: 'url', description: 'Button that opens the value as a website', collectSupported: true, enketoSupported: true },
       thousandsSep,
-      { name: 'printer', description: 'Send the value to the printer app', collectSupported: true, enketoSupported: false },
+      { name: 'printer', description: 'Show a Print button for the HTML in the value (preview, PDF or print)', collectSupported: true, enketoSupported: false },
       { name: 'masked', description: 'Show asterisks instead of the typed value', collectSupported: true, enketoSupported: false },
       exApp,
     ],
@@ -259,12 +267,7 @@ export const questionTypeRegistry: Record<string, QuestionTypeDefinition> = {
       { name: 'randomize', description: 'Randomize choice order', type: 'boolean', defaultValue: false },
       { name: 'seed', description: 'Seed for consistent randomization', type: 'string' },
     ],
-    appearances: [
-      ...selectAppearances,
-      { name: 'quick', description: 'Advance to the next question after selection', collectSupported: true, enketoSupported: false },
-      { name: 'likert', description: 'Horizontal Likert scale', collectSupported: true, enketoSupported: true },
-      { name: 'map', description: 'Show choices on a map using their geometry column', collectSupported: true, enketoSupported: false },
-    ],
+    appearances: singleSelectAppearances,
     xform: { bindType: 'string', bodyElement: 'select1' },
   },
 
@@ -300,14 +303,10 @@ export const questionTypeRegistry: Record<string, QuestionTypeDefinition> = {
     parameters: [
       { name: 'randomize', description: 'Randomize choice order', type: 'boolean', defaultValue: false },
       { name: 'seed', description: 'Seed for consistent randomization', type: 'string' },
-      { name: 'value', description: 'Column to use for choice values', type: 'string', defaultValue: 'name' },
-      { name: 'label', description: 'Column to use for choice labels', type: 'string', defaultValue: 'label' },
+      { name: 'value', description: 'Column to use for choice values (GeoJSON: id)', type: 'string', defaultValue: 'name' },
+      { name: 'label', description: 'Column to use for choice labels (GeoJSON: title)', type: 'string', defaultValue: 'label' },
     ],
-    appearances: [
-      { name: 'quick', description: 'Advance to the next question after selection', collectSupported: true, enketoSupported: false },
-      { name: 'likert', description: 'Horizontal Likert scale', collectSupported: true, enketoSupported: true },
-      { name: 'map', description: 'Show choices on a map using their geometry column', collectSupported: true, enketoSupported: false },
-    ],
+    appearances: singleSelectAppearances,
     xform: { bindType: 'string', bodyElement: 'select1' },
   },
 
@@ -324,9 +323,10 @@ export const questionTypeRegistry: Record<string, QuestionTypeDefinition> = {
     parameters: [
       { name: 'randomize', description: 'Randomize choice order', type: 'boolean', defaultValue: false },
       { name: 'seed', description: 'Seed for consistent randomization', type: 'string' },
-      { name: 'value', description: 'Column to use for choice values', type: 'string', defaultValue: 'name' },
-      { name: 'label', description: 'Column to use for choice labels', type: 'string', defaultValue: 'label' },
+      { name: 'value', description: 'Column to use for choice values (GeoJSON: id)', type: 'string', defaultValue: 'name' },
+      { name: 'label', description: 'Column to use for choice labels (GeoJSON: title)', type: 'string', defaultValue: 'label' },
     ],
+    appearances: selectAppearances,
     xform: { bindType: 'string', bodyElement: 'select' },
   },
 
@@ -399,6 +399,7 @@ export const questionTypeRegistry: Record<string, QuestionTypeDefinition> = {
       { name: 'bikram-sambat', description: 'Bikram Sambat (Nepali) calendar', collectSupported: true, enketoSupported: false },
       { name: 'myanmar', description: 'Myanmar calendar', collectSupported: true, enketoSupported: false },
       { name: 'persian', description: 'Persian calendar', collectSupported: true, enketoSupported: false },
+      { name: 'buddhist', description: 'Buddhist calendar', collectSupported: true, enketoSupported: false },
     ],
     xform: { bindType: 'date', bodyElement: 'input' },
   },
@@ -594,6 +595,7 @@ export const questionTypeRegistry: Record<string, QuestionTypeDefinition> = {
     enketoSupported: false,
     appearances: [
       { name: 'hidden-answer', description: 'Hide the scanned value on screen', collectSupported: true, enketoSupported: false },
+      { name: 'front', description: 'Scan with the front camera (no flash)', collectSupported: true, enketoSupported: false },
     ],
     xform: { bindType: 'barcode', bodyElement: 'input' },
   },
@@ -626,7 +628,7 @@ export const questionTypeRegistry: Record<string, QuestionTypeDefinition> = {
   end: {
     type: 'end',
     title: 'End time',
-    description: 'Record when the form entry was finalized',
+    description: 'Record when the form entry was last saved',
     docsAnchor: 'metadata',
     category: 'meta',
     icon: 'pi pi-stop-circle',
@@ -732,11 +734,11 @@ export const questionTypeRegistry: Record<string, QuestionTypeDefinition> = {
     collectSupported: true,
     enketoSupported: false,
     parameters: [
-      { name: 'location-priority', description: 'Location tracking priority', type: 'string', options: ['no-power', 'low-power', 'balanced', 'high-accuracy'] },
-      { name: 'location-min-interval', description: 'Minimum seconds between location updates', type: 'number' },
-      { name: 'location-max-age', description: 'Maximum seconds a location stays valid', type: 'number' },
+      { name: 'location-priority', description: 'Location tracking priority (set all three location parameters together)', type: 'string', options: ['no-power', 'low-power', 'balanced', 'high-accuracy'] },
+      { name: 'location-min-interval', description: 'Minimum seconds between location updates (set with the other two)', type: 'number' },
+      { name: 'location-max-age', description: 'Maximum seconds a location stays valid (at least location-min-interval)', type: 'number' },
       { name: 'track-changes', description: 'Track answer changes', type: 'boolean', defaultValue: false },
-      { name: 'track-changes-reasons', description: 'Require reasons for changes', type: 'boolean', defaultValue: false },
+      { name: 'track-changes-reasons', description: 'Ask for a reason before changes to a saved form are saved (XLSForm value: on-form-edit)', type: 'boolean', defaultValue: false },
       { name: 'identify-user', description: 'Record user identity in the log', type: 'boolean', defaultValue: false },
     ],
     xform: { bindType: 'binary', bodyElement: null, inMeta: true },
