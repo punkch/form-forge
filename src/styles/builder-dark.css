@@ -37,6 +37,9 @@
   /* Primary — the accent reads better one step lighter on dark. */
   --odk-primary-text-color: var(--p-primary-400);
   --odk-primary-border-color: var(--p-primary-400);
+  /* web-forms 1.2.0 fills (range fill, ticks, thumb) — match the 400 controls. */
+  --odk-primary-background-color: var(--p-primary-400);
+  --odk-primary-hover-background-color: var(--p-primary-300);
   --odk-primary-light-background-color: color-mix(in srgb, var(--p-primary-500), transparent 82%);
   --odk-primary-lighter-background-color: color-mix(in srgb, var(--p-primary-500), transparent 88%);
 

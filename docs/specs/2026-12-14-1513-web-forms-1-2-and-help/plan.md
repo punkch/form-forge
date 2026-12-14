@@ -2,7 +2,7 @@
 
 ## Part 1: Web Forms 1.2.0
 
-1. `pnpm add @getodk/web-forms@1.2.0 vue@^3.5.44`. Read the installed
+1. `pnpm add @getodk/web-forms@1.2.0 vue@^3.5.47` (peer `^3.5.44`). Read the installed
    `package.json`: the PrimeVue and `@primeuix/themes` pins stay.
 2. `pnpm verify:webforms` shows the drift. Copy the 1.2.0 `:root` token block
    into `src/styles/odk-tokens.css`.
